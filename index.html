@@ -535,6 +535,67 @@ body.glitch-strong #app{animation:glitchStrong .55s steps(3) 1}
 .hop-sub{display:block;color:var(--mut);font-size:11px;margin-top:2px}
 .port-sub{display:block;color:var(--mut);font-size:11px;margin-top:2px}
 
+/* ===== display zoom + fullscreen typer ===== */
+.zoom-bar{position:sticky;top:56px;z-index:39;display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;padding:6px 12px;background:rgba(4,10,13,.94);border-bottom:1px solid var(--acc-line);backdrop-filter:blur(8px)}
+.zoom-bar>*{flex:none}
+.zoom-bar-label{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--mut);white-space:nowrap}
+.zoom-btn{min-width:44px;min-height:42px;padding:0 10px;background:var(--acc-dim);border:1px solid var(--acc-line);color:var(--acc);font-family:var(--mono);font-size:17px;font-weight:700;line-height:1}
+.zoom-btn:active{background:var(--acc);color:#02120a}
+.zoom-btn:disabled{opacity:.32;background:transparent;color:var(--mut)}
+.zoom-value{min-width:62px;min-height:42px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.5);font-family:var(--mono);font-size:15px;font-weight:700;color:var(--ink)}
+.zoom-reset,.zoom-fs{min-height:42px;padding:0 13px;background:transparent;border:1px solid rgba(255,255,255,.2);color:var(--ink);font-size:13px;font-weight:700;white-space:nowrap}
+.zoom-reset:active,.zoom-fs:active{background:var(--acc);color:#02120a}
+.zoom-fs{margin-left:auto;border-color:var(--acc-line);color:var(--acc)}
+.zoom-fs:disabled,.drawer-fs:disabled{opacity:.45;color:var(--mut);border-color:rgba(255,255,255,.16)}
+@media(max-width:560px){.zoom-bar-label{display:none}}
+@media(max-width:400px){
+  .zoom-bar{gap:6px;padding:6px 8px}
+  .zoom-btn{min-width:40px;padding:0 6px}
+  .zoom-value{min-width:54px;font-size:14px}
+  .zoom-reset,.zoom-fs{padding:0 8px;font-size:12px}
+}
+.drawer-zoom-row{display:grid;grid-template-columns:64px 1fr 64px;gap:8px}
+.drawer-zoom-row .zoom-btn{min-height:56px;font-size:20px}
+.drawer-zoom-row .zoom-value{min-height:56px;font-size:20px;color:var(--acc)}
+.drawer-zoom-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.drawer-zoom-actions button{min-height:52px;font-size:13px}
+.zoom-note{font-size:12px;line-height:1.6;color:var(--mut);margin:9px 0 0}
+.typer-start-actions{display:grid;gap:10px;width:min(360px,86vw);margin:0 auto}
+#typerFullStartBtn{min-height:72px;padding:0 20px;font-size:19px;letter-spacing:.1em;width:100%}
+#typerStartBtn{min-height:56px;padding:0 20px;font-size:15px;letter-spacing:.14em;width:100%}
+#view-typer .big-btn-row{grid-template-columns:repeat(2,1fr)}
+
+/* immersive: code fills the whole screen */
+body.typer-full{overflow:hidden}
+body.typer-full #typerScreen{position:fixed;inset:0;z-index:58;width:auto;height:auto;min-height:0;max-height:none;border:none;background:#020608}
+/* widths that must follow the zoomed layout, not raw viewport units */
+#drawer{width:min(420px,calc(92vw / var(--ui-zoom,1)));container-type:inline-size}
+body[data-device="tablet"] #drawer,body[data-device="pc"] #drawer{width:min(392px,calc(92vw / var(--ui-zoom,1)))}
+.typer-start-actions{width:min(360px,calc(76vw / var(--ui-zoom,1)))}
+.fx-panel{width:min(560px,calc(94vw / var(--ui-zoom,1)));max-height:100%}
+#alertBox{width:min(320px,calc(92vw / var(--ui-zoom,1)));max-height:calc(100dvh / var(--ui-zoom,1) - 80px);overflow-y:auto}
+#toast{max-width:calc(92vw / var(--ui-zoom,1))}
+.typer-full-ui .full-stats{max-width:52%}
+html[data-zoom-level="high"] #deviceBadge,html[data-zoom-level="high"] #currentViewName{display:none!important}
+html[data-zoom-level="high"] .typer-granted{place-items:start center;overflow-y:auto}
+@container (max-width:230px){
+  .drawer-zoom-row{grid-template-columns:50px 1fr 50px}
+  .drawer-zoom-row .zoom-value{min-width:0;font-size:15px}
+  .drawer-zoom-actions{grid-template-columns:1fr}
+  .drawer-nav{grid-template-columns:1fr}
+}
+body.typer-full #typerCode{font-size:14px;padding:76px 16px 104px}
+@media(min-width:700px){body.typer-full #typerCode{font-size:15px;padding-left:28px;padding-right:28px}}
+body.typer-full .typer-hint{bottom:88px}
+.typer-full-ui{display:none}
+body.typer-full .typer-full-ui{display:block}
+.typer-full-ui .full-exit{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));left:12px;z-index:5;min-height:50px;padding:0 20px;background:rgba(4,12,16,.58);border:1px solid var(--acc-line);color:var(--acc);font-size:15px;font-weight:700;letter-spacing:.12em;backdrop-filter:blur(6px)}
+.typer-full-ui .full-exit:active{background:var(--acc);color:#02120a}
+.typer-full-ui .full-option{position:absolute;right:12px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:5;min-height:58px;padding:0 24px;background:rgba(4,12,16,.58);border:2px solid var(--acc);color:var(--acc);font-family:var(--mono);font-size:17px;font-weight:700;letter-spacing:.2em;backdrop-filter:blur(6px);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.typer-full-ui .full-option:active{background:var(--acc);color:#02120a}
+.typer-full-ui .full-stats{position:absolute;left:12px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:4;max-width:52vw;padding:9px 12px;background:rgba(4,12,16,.5);border:1px solid rgba(255,255,255,.14);font-family:var(--mono);font-size:12px;color:var(--mut);letter-spacing:.06em;pointer-events:none;backdrop-filter:blur(6px)}
+.typer-full-ui .full-stats b{color:var(--acc);font-weight:700}
+
 </style>
 </head>
 <body>
@@ -582,6 +643,14 @@ body.glitch-strong #app{animation:glitchStrong .55s steps(3) 1}
       </button>
     </div>
   </header>
+  <div class="zoom-bar" aria-label="表示倍率と全画面">
+    <span class="zoom-bar-label">表示倍率</span>
+    <button class="zoom-btn" data-zoom-action="out" aria-label="表示を小さくする">−</button>
+    <output class="zoom-value" data-zoom-value aria-label="現在の表示倍率">100%</output>
+    <button class="zoom-btn" data-zoom-action="in" aria-label="表示を大きくする">＋</button>
+    <button class="zoom-reset" data-zoom-action="reset">100%に戻す</button>
+    <button class="zoom-fs" data-fs-toggle data-fs-label="short">全画面</button>
+  </div>
 
   <div class="layout">
     <main id="mainArea">
@@ -601,16 +670,24 @@ body.glitch-strong #app{animation:glitchStrong .55s steps(3) 1}
       <div>
         <div class="g-title" style="font-size:clamp(22px,7vw,36px)">打って遊ぶ</div>
         <div style="text-align:left;font-size:14px;font-weight:700;line-height:1.65;margin:14px auto 4px;max-width:340px">
-          1. スタートを押す<br>
+          1. 始め方を選ぶ<br>
           2. 画面を連打 / キーを打つ<br>
           3. コードが流れて、たまると ACCESS GRANTED
         </div>
         <p class="mono" style="color:var(--mut);line-height:1.6;margin:0 0 18px;font-size:13px">演出は OPTION ボタン、または Option / Alt キー。<br>Option + 1〜9 でも出せる。</p>
-        <button class="btn" id="typerStartBtn" style="min-height:68px;padding:0 44px;font-size:18px;letter-spacing:.2em">スタート</button>
+        <div class="typer-start-actions">
+          <button class="btn" id="typerFullStartBtn">画面いっぱいで始める</button>
+          <button class="btn ghost" id="typerStartBtn">通常画面でスタート</button>
+        </div>
       </div>
     </div>
     <div class="typer-granted" id="typerGranted">
       <div id="typerGrantedBody" style="width:100%"></div>
+    </div>
+    <div class="typer-full-ui" id="typerFullUi">
+      <button class="full-exit" id="typerFullExit" aria-label="画面いっぱい表示を終了して戻る">戻る</button>
+      <div class="full-stats" id="typerFullStats">行数 <b>0</b> / 進捗 <b>0%</b></div>
+      <button class="full-option" id="typerFullOption" aria-label="演出を出す">OPTION</button>
     </div>
   </div>
   <div class="typer-statusbar" id="typerStatus"></div>
@@ -634,6 +711,7 @@ body.glitch-strong #app{animation:glitchStrong .55s steps(3) 1}
     </div>
   </div>
   <div class="big-btn-row">
+    <button class="btn" id="typerFullBtn">画面いっぱいにする</button>
     <button class="btn ghost" id="typerAutoBtn">自動で出す: OFF</button>
     <button class="btn ghost" id="typerSoundBtn">打つ音: OFF</button>
     <button class="btn ghost" id="typerResetBtn">最初から</button>
@@ -1116,7 +1194,7 @@ body.glitch-strong #app{animation:glitchStrong .55s steps(3) 1}
         <span class="mono mut" style="font-size:12px" id="deviceModeNote">このタブの間だけ覚える</span>
       </div>
       <div class="set-row"><span class="set-label">全画面</span>
-        <button class="btn ghost" id="fsBtn2">全画面表示を切替</button>
+        <button class="btn ghost" id="fsBtn2" data-fs-toggle data-fs-label="long">全画面にする</button>
       </div>
     </div>
   </div>
@@ -1142,7 +1220,18 @@ body.glitch-strong #app{animation:glitchStrong .55s steps(3) 1}
     <button class="btn" id="drawerClose" style="min-height:52px;padding:0 20px;font-size:14px">閉じる</button>
   </div>
   <div class="drawer-body">
-    <div class="section-label" style="margin-top:4px">機能</div>
+    <div class="section-label" style="margin-top:4px">表示倍率と全画面</div>
+    <div class="drawer-zoom-row">
+      <button class="zoom-btn" data-zoom-action="out" aria-label="表示を小さくする">−</button>
+      <output class="zoom-value" data-zoom-value aria-label="現在の表示倍率">100%</output>
+      <button class="zoom-btn" data-zoom-action="in" aria-label="表示を大きくする">＋</button>
+    </div>
+    <div class="drawer-zoom-actions">
+      <button class="zoom-reset" data-zoom-action="reset">100%に戻す</button>
+      <button class="zoom-fs drawer-fs" data-fs-toggle data-fs-label="long" style="margin-left:0">全画面にする</button>
+    </div>
+    <p class="zoom-note">倍率は文字とボタン全体に効く。「打って遊ぶ」はスタート画面の「画面いっぱいで始める」で画面全体に広がる。</p>
+    <div class="section-label">機能</div>
     <div class="drawer-nav" id="drawerNav"></div>
     <div class="section-label">今のコード</div>
     <p class="mono mut" id="drawerStats" style="font-size:12px;margin:0 0 8px">行数 0 / 速さ 0 文字/分 / 進み具合 0%</p>
@@ -1358,15 +1447,133 @@ $("soundBtn").addEventListener("click",function(){setSound(!soundOn)});
 function doGlitch(){glitchBurst()}
 $("glitchBtn").addEventListener("click",doGlitch);
 $("alertTestBtn").addEventListener("click",function(){showAlert("警告: 架空ノード relay-07 への異常な接続試行を検知（演出）。")});
-function toggleFullscreen(){
-  try{
-    if(document.fullscreenElement)document.exitFullscreen();
-    else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen();
-    else toast("この環境では全画面にできない");
-  }catch(e){toast("この環境では全画面にできない")}
+/* ---------- display zoom + fullscreen ---------- */
+var uiZoom=1,fsUnavailable=false,typerFull=false,typerNativeFs=false,zoomResizeTimer=null;
+function fsElement(){return document.fullscreenElement||document.webkitFullscreenElement||null}
+function fsSupported(){
+  if(fsUnavailable)return false;
+  var el=document.documentElement;
+  if(!el.requestFullscreen&&!el.webkitRequestFullscreen)return false;
+  if(document.fullscreenEnabled===false&&document.webkitFullscreenEnabled!==true)return false;
+  return true;
 }
+function updateFsButtons(){
+  var on=!!fsElement(),ok=fsSupported();
+  $$("[data-fs-toggle]").forEach(function(b){
+    var mode=b.getAttribute("data-fs-label");
+    b.disabled=!ok;
+    b.textContent=!ok?(mode==="short"?"全画面不可":"全画面はこの環境では使えない")
+      :(on?(mode==="short"?"全画面終了":"全画面を終了"):(mode==="short"?"全画面":"全画面にする"));
+    b.title=!ok?"このブラウザや表示環境では全画面表示が使えない":(on?"全画面を終了":"全画面にする");
+  });
+  var fb=$("fsBtn");
+  if(fb){
+    fb.title=!ok?"全画面はこの環境では使えない":(on?"全画面を終了":"全画面");
+    fb.setAttribute("aria-label",fb.title);
+    fb.classList.toggle("active",on);
+  }
+}
+function requestFs(failMsg){
+  var el=document.documentElement;
+  try{
+    var p=el.requestFullscreen?el.requestFullscreen()
+      :(el.webkitRequestFullscreen?el.webkitRequestFullscreen():null);
+    if(p&&p.catch)p.catch(function(){
+      fsUnavailable=true;updateFsButtons();
+      if(failMsg)toast(failMsg);
+    });
+    return true;
+  }catch(e){
+    fsUnavailable=true;updateFsButtons();
+    if(failMsg)toast(failMsg);
+    return false;
+  }
+}
+function exitFs(){
+  try{
+    var p=document.exitFullscreen?document.exitFullscreen()
+      :(document.webkitExitFullscreen?document.webkitExitFullscreen():null);
+    if(p&&p.catch)p.catch(function(){});
+  }catch(e){}
+}
+function toggleFullscreen(){
+  if(fsElement())exitFs();
+  else if(fsSupported())requestFs("この環境では全画面にできない");
+  else toast("この環境では全画面にできない");
+  beep(640,.05);
+}
+$$("[data-fs-toggle]").forEach(function(b){b.addEventListener("click",toggleFullscreen)});
 $("fsBtn").addEventListener("click",toggleFullscreen);
-$("fsBtn2").addEventListener("click",toggleFullscreen);
+function applyUiZoom(z){
+  uiZoom=Math.min(2,Math.max(.8,Math.round(z*10)/10));
+  document.documentElement.style.zoom=uiZoom===1?"":String(uiZoom);
+  document.documentElement.style.setProperty("--ui-zoom",String(uiZoom));
+  document.documentElement.setAttribute("data-zoom-level",uiZoom>=1.6?"high":"normal");
+  $$("[data-zoom-value]").forEach(function(el){el.textContent=Math.round(uiZoom*100)+"%"});
+  $$("[data-zoom-action='out']").forEach(function(b){b.disabled=uiZoom<=.8});
+  $$("[data-zoom-action='in']").forEach(function(b){b.disabled=uiZoom>=2});
+  clearTimeout(zoomResizeTimer);
+  zoomResizeTimer=setTimeout(function(){if(typeof matrixResize==="function")matrixResize()},220);
+}
+$$("[data-zoom-action]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var a=b.getAttribute("data-zoom-action");
+    applyUiZoom(a==="in"?uiZoom+.1:(a==="out"?uiZoom-.1:1));
+    beep(680,.05);
+  });
+});
+applyUiZoom(1);
+updateFsButtons();
+
+/* immersive typer: code fills the whole screen */
+function enterTyperFull(){
+  if(typerFull)return;
+  typerFull=true;
+  if(typeof closeDrawer==="function")closeDrawer();
+  document.body.classList.add("typer-full");
+  var screen=$("typerScreen");
+  screen.scrollTop=screen.scrollHeight;
+  typerNativeFs=fsSupported();
+  if(typerNativeFs&&!fsElement()){
+    requestFs("ブラウザの全画面が使えないため、画面いっぱい表示にした");
+  }
+  if(typeof typerStats==="function")typerStats();
+}
+function exitTyperFull(){
+  if(!typerFull)return;
+  typerFull=false;typerNativeFs=false;
+  document.body.classList.remove("typer-full");
+  if(fsElement())exitFs();
+  var screen=$("typerScreen");
+  screen.scrollTop=screen.scrollHeight;
+  beep(560,.05);
+}
+function onFsChange(){
+  updateFsButtons();
+  if(typerFull&&typerNativeFs&&!fsElement())exitTyperFull();
+  setTimeout(function(){if(typeof matrixResize==="function")matrixResize()},80);
+}
+document.addEventListener("fullscreenchange",onFsChange);
+document.addEventListener("webkitfullscreenchange",onFsChange);
+$("typerFullStartBtn").addEventListener("click",function(e){
+  e.stopPropagation();typerStart();enterTyperFull();
+});
+$("typerFullBtn").addEventListener("click",function(){
+  if(!typer.started)typerStart();
+  enterTyperFull();
+});
+$("typerFullExit").addEventListener("click",function(e){
+  e.stopPropagation();exitTyperFull();
+});
+$("typerFullOption").addEventListener("click",function(e){
+  e.stopPropagation();runFx(fxAssigned);
+});
+["typerFullExit","typerFullOption"].forEach(function(id){
+  $(id).addEventListener("pointerdown",function(e){e.stopPropagation()});
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&typerFull&&!$("fxOverlay").classList.contains("show"))exitTyperFull();
+});
 
 /* ---------- clock ---------- */
 function tickClock(){$("clock").textContent=nowTime()}
@@ -2473,7 +2680,13 @@ function detectDevice(){
   var ua=navigator.userAgent||"";
   var touch=(navigator.maxTouchPoints||0)>0||"ontouchstart" in window;
   var coarse=window.matchMedia&&window.matchMedia("(pointer: coarse)").matches;
-  var w=window.innerWidth,h=window.innerHeight,minSide=Math.min(w,h);
+  var w=window.innerWidth,h=window.innerHeight;
+  if(typeof uiZoom==="number"&&uiZoom>0&&uiZoom!==1){
+    var zw=w*uiZoom,zh=h*uiZoom;
+    var sw=(window.screen&&screen.width)||0,sh=(window.screen&&screen.height)||0;
+    if(!sw||(Math.max(zw,zh)<=Math.max(sw,sh)*1.08&&Math.min(zw,zh)<=Math.min(sw,sh)*1.08)){w=zw;h=zh}
+  }
+  var minSide=Math.min(w,h);
   var uaPhone=/iPhone|iPod|Windows Phone/i.test(ua)||(/Android/i.test(ua)&&/Mobile/i.test(ua));
   var uaTablet=/iPad|Tablet|PlayBook|Silk/i.test(ua)||(/Android/i.test(ua)&&!/Mobile/i.test(ua));
   if(uaPhone)return "phone";
@@ -2821,6 +3034,8 @@ function typerStats(){
   var pct=Math.min(100,Math.round(typer.total/typer.goal*100));
   $("typerPct").textContent=pct+"%";
   $("typerBar").style.width=pct+"%";
+  var fullStats=$("typerFullStats");
+  if(fullStats)fullStats.innerHTML="行数 <b>"+typer.line+"</b> / 進捗 <b>"+pct+"%</b>";
 }
 function typerNewLineEl(){
   var pre=$("typerCode");
