@@ -603,16 +603,17 @@ body.typer-full .typer-full-ui{display:block}
 /* fx panel: bottom card, never blocks typing, auto-dismisses */
 #fxOverlay{align-items:end;justify-items:center;padding:12px 12px calc(80px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:transparent;backdrop-filter:none;pointer-events:none!important}
 #fxOverlay.show{pointer-events:none!important}
-.fx-panel{pointer-events:none;width:min(520px,calc(94vw / var(--ui-zoom,1)));max-height:min(46dvh,calc(100dvh / var(--ui-zoom,1) - 104px));overflow-y:auto}
+.fx-panel{pointer-events:none;width:min(520px,calc(94vw / var(--ui-zoom,1)));max-height:min(68dvh,calc(100dvh / var(--ui-zoom,1) - 96px));overflow-y:auto}
 .fx-panel .fx-close,.fx-panel .fx-foot .btn{pointer-events:auto}
 .fx-head{padding:8px 12px}
 #fxKicker{white-space:nowrap}
 .fx-head .fx-id{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10px}
-.fx-body{padding:10px 14px}
+.fx-body{padding:8px 14px}
 .fx-steps{margin-top:8px}
-.fx-steps li{padding:5px 2px;font-size:13px}
+.fx-steps li{padding:4px 2px;font-size:13px}
 #fxTitle{font-size:clamp(21px,6vw,30px)}
 .fx-detail{margin-top:8px;padding:8px 12px}
+.fx-detail .kv{gap:4px 12px}
 .fx-stream{height:104px}
 .fx-progress{margin-top:8px}
 .fx-foot{padding:8px 12px}
@@ -620,6 +621,80 @@ body.typer-full .typer-full-ui{display:block}
   #fxOverlay{justify-items:end;padding-right:20px}
   .fx-panel{width:min(460px,calc(94vw / var(--ui-zoom,1)))}
 }
+
+/* ===== fx variation visuals (all fictional) ===== */
+.fx-viz{margin-top:8px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.52);padding:10px 12px;font-family:var(--mono);position:relative;overflow:hidden}
+.fx-viz-head{display:flex;justify-content:space-between;gap:10px;font-size:10px;letter-spacing:.18em;color:var(--mut);margin-bottom:9px;white-space:nowrap}
+.fx-viz-head b{color:var(--acc);font-weight:600}
+.fx-viz [data-stage]{opacity:.32;transition:opacity .3s,border-color .3s,background .3s,color .3s}
+.fx-viz [data-stage].on{opacity:1}
+.fx-viz svg{display:block;width:100%;height:auto}
+.fx-viz .viz-line{stroke:var(--acc-line);stroke-width:1.4;fill:none}
+.fx-viz .viz-line.on{stroke:var(--acc)}
+.fx-viz .viz-node{fill:rgba(0,0,0,.7);stroke:var(--acc-line);stroke-width:1.6}
+.fx-viz .viz-node.on{stroke:var(--acc);fill:var(--acc-dim)}
+.fx-viz .viz-txt{fill:var(--mut);font-family:var(--mono);font-size:9px;letter-spacing:.08em}
+.fx-viz .viz-txt.on{fill:var(--ink)}
+.fx-viz .viz-dot{fill:var(--acc)}
+.viz-grid{display:grid;gap:7px}
+.viz-grid.cams{grid-template-columns:1fr 1fr}
+.viz-tile{border:1px solid rgba(255,255,255,.16);min-height:52px;padding:6px 8px;font-size:10px;letter-spacing:.12em;color:var(--mut);position:relative;background:linear-gradient(150deg,rgba(56,225,255,.10),rgba(0,0,0,.55) 65%)}
+.viz-tile.on{border-color:var(--acc-line);color:var(--ink)}
+.viz-tile .rec{position:absolute;top:6px;right:8px;color:var(--bad);font-weight:700}
+.viz-tile .rec i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--bad);margin-right:4px;animation:pulse 1.1s infinite}
+.viz-tile .tile-shape{position:absolute;left:12px;bottom:9px;width:34px;height:20px;border:1px solid var(--acc-line);background:rgba(0,0,0,.45)}
+.viz-tile .tile-shape::after{content:"";position:absolute;left:38px;bottom:-1px;width:18px;height:30px;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.35)}
+.viz-bars{display:flex;align-items:flex-end;gap:3px;height:60px;border-bottom:1px solid var(--acc-line);padding:0 2px}
+.viz-bars i{flex:1;background:linear-gradient(180deg,var(--cyan),var(--acc));min-height:4px}
+.viz-bars i.hot{background:linear-gradient(180deg,var(--bad),var(--warn))}
+.viz-rows{display:grid;gap:7px}
+.viz-row{display:flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,.14);padding:8px 10px;font-size:12px;color:var(--mut);word-break:break-all}
+.viz-row.on{border-color:var(--acc-line);color:var(--ink);background:var(--acc-dim)}
+.viz-row .viz-tag{font-size:10px;letter-spacing:.16em;color:var(--acc);white-space:nowrap}
+.viz-row .viz-val{margin-left:auto;text-align:right;white-space:nowrap}
+.viz-thermal{display:grid;grid-template-columns:repeat(8,1fr);gap:3px}
+.viz-thermal i{display:block;height:15px}
+.viz-racks{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.viz-rack{border:1px solid rgba(255,255,255,.16);padding:7px 8px;font-size:10px;letter-spacing:.1em;color:var(--mut)}
+.viz-rack.on{border-color:var(--acc-line);color:var(--ink)}
+.viz-rack .lights{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:7px}
+.viz-rack .lights i{height:5px;background:var(--acc);animation:pulse 1.4s infinite}
+.viz-rack .lights i:nth-child(3n){background:var(--warn);animation-delay:.4s}
+.viz-rack .lights i:nth-child(4n){background:rgba(255,255,255,.18);animation:none}
+.viz-hud{position:relative;min-height:84px;border:1px solid rgba(255,255,255,.14);background:linear-gradient(165deg,rgba(56,225,255,.12),rgba(0,0,0,.6) 70%);overflow:hidden}
+.viz-hud .hud-block{position:absolute;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.4)}
+.viz-hud .hud-corner{position:absolute;width:22px;height:22px;border:2px solid var(--acc)}
+.viz-hud .hc-tl{top:8px;left:8px;border-right:none;border-bottom:none}
+.viz-hud .hc-tr{top:8px;right:8px;border-left:none;border-bottom:none}
+.viz-hud .hc-bl{bottom:8px;left:8px;border-right:none;border-top:none}
+.viz-hud .hc-br{bottom:8px;right:8px;border-left:none;border-top:none}
+.viz-hud .hud-cross{position:absolute;left:50%;top:50%;width:34px;height:34px;transform:translate(-50%,-50%);border:1px solid var(--acc);border-radius:50%}
+.viz-hud .hud-cross::before,.viz-hud .hud-cross::after{content:"";position:absolute;background:var(--acc)}
+.viz-hud .hud-cross::before{left:50%;top:-9px;width:1px;height:50px}
+.viz-hud .hud-cross::after{top:50%;left:-9px;height:1px;width:50px}
+.viz-hud .hud-meta{position:absolute;left:10px;bottom:8px;font-size:10px;letter-spacing:.1em;color:var(--ink);line-height:1.6}
+.viz-hud .hud-meta.r{left:auto;right:10px;text-align:right}
+.viz-scan{position:relative;width:88px;height:88px;margin:0 auto;border:1px solid var(--acc-line);background:rgba(0,0,0,.45);overflow:hidden}
+.viz-scan .scan-line{position:absolute;left:0;right:0;height:2px;background:var(--acc);box-shadow:0 0 12px var(--acc);animation:scanline-move 1.5s linear infinite}
+.viz-scan .lm{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--cyan)}
+.viz-card{display:flex;gap:12px;align-items:center;border:1px solid var(--acc-line);background:linear-gradient(140deg,var(--acc-dim),rgba(0,0,0,.55) 65%);padding:12px}
+.viz-card .card-photo{width:52px;height:64px;flex:none;border:1px solid var(--acc-line);display:grid;place-items:center;color:var(--acc);font-size:18px;font-weight:700;background:rgba(0,0,0,.5)}
+.viz-card .card-lines{font-size:12px;line-height:1.75;color:var(--mut);word-break:break-all}
+.viz-card .card-lines b{color:var(--ink)}
+.viz-barcode{height:26px;margin-top:9px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 8px,transparent 8px 10px,var(--ink) 10px 11px,transparent 11px 15px);opacity:.75}
+.viz-count{font-size:clamp(40px,12vw,58px);font-weight:700;letter-spacing:.14em;text-align:center;color:var(--bad);line-height:1.15}
+.viz-count.stopped{color:var(--acc)}
+.viz-chain{display:flex;align-items:stretch;gap:0}
+.viz-block{flex:1;border:1px solid rgba(255,255,255,.18);padding:8px 6px;font-size:10px;letter-spacing:.06em;color:var(--mut);text-align:center;word-break:break-all;line-height:1.6}
+.viz-block.on{border-color:var(--acc);color:var(--ink);background:var(--acc-dim)}
+.viz-block b{display:block;color:var(--acc);font-size:11px}
+.viz-arrow{align-self:center;color:var(--acc);padding:0 3px;font-size:13px}
+.viz-clone{display:grid;grid-template-columns:1fr auto 1fr;gap:9px;align-items:center}
+.viz-device{border:1px solid rgba(255,255,255,.18);padding:10px;font-size:11px;letter-spacing:.08em;color:var(--mut);text-align:center;line-height:1.7}
+.viz-device.on{border-color:var(--acc);color:var(--ink)}
+.viz-device .dev-bar{height:7px;background:rgba(255,255,255,.1);margin-top:7px}
+.viz-device .dev-bar i{display:block;height:100%;background:var(--acc);transition:width .5s}
+@media (prefers-reduced-motion:reduce){.viz-tile .rec i,.viz-rack .lights i,.viz-scan .scan-line{animation:none}}
 
 </style>
 </head>
@@ -717,7 +792,7 @@ body.typer-full .typer-full-ui{display:block}
           2. 画面を連打 / キーを打つ<br>
           3. 打っている間だけコードが流れる
         </div>
-        <p class="mono" style="color:var(--mut);line-height:1.6;margin:0 0 18px;font-size:13px">演出は Option / Alt キー、または自動演出。<br>Option + 1〜9 でも出せる。</p>
+        <p class="mono" style="color:var(--mut);line-height:1.6;margin:0 0 18px;font-size:13px">演出は Option / Alt キー、または自動演出。<br>Option + 1〜9 / 0 / 英字でも出せる。メニューからタップでも出せる。</p>
         <div class="typer-start-actions">
           <button class="btn" id="typerFullStartBtn">画面いっぱいで始める</button>
           <button class="btn ghost" id="typerStartBtn">通常画面でスタート</button>
@@ -736,7 +811,7 @@ body.typer-full .typer-full-ui{display:block}
   <div class="option-row">
     <button class="btn ghost" id="fxPickBtn">演出を選ぶ</button>
   </div>
-  <p class="mono mut" style="font-size:12px;line-height:1.6;margin:10px 0 0">キーボードなら <b class="acc">Option</b>（Windowsは <b class="acc">Alt</b>）キーで演出。Option + 1〜9 で直接出せる。</p>
+  <p class="mono mut" style="font-size:12px;line-height:1.6;margin:10px 0 0">キーボードなら <b class="acc">Option</b>（Windowsは <b class="acc">Alt</b>）キーで演出。Option + 1〜9 / 0 / 英字で直接出せる。メニューの演出一覧からタップでも出せる。</p>
   <div class="panel" id="fxPanel" style="display:none;margin-top:12px">
     <div class="panel-head">演出<span class="ph-right">タップで即出す / 長押しで割り当て</span></div>
     <div class="panel-body">
@@ -1274,7 +1349,7 @@ body.typer-full .typer-full-ui{display:block}
       <button class="btn ghost" id="drawerCopyCode">コードをコピー</button>
       <button class="btn ghost" id="drawerClearCode">コードを消す</button>
     </div>
-    <div class="section-label">演出</div>
+    <div class="section-label">演出（タップで出す / 長押しで割り当て）</div>
     <div class="typer-controls" style="margin-bottom:4px">
       <div class="control-row">
         <span class="control-label">文字の速さ</span>
@@ -3246,15 +3321,31 @@ typerReset();
 
 /* ---------- option effects (staged) ---------- */
 var FX_LIST=[
-  {id:"granted",label:"ACCESS GRANTED"},
-  {id:"denied",label:"ACCESS DENIED"},
-  {id:"alert",label:"警告アラート"},
-  {id:"glitch",label:"グリッチ"},
-  {id:"rain",label:"コード雨 加速"},
-  {id:"logs",label:"ログ大量放出"},
-  {id:"unlock",label:"ロック解除"},
-  {id:"trace",label:"トレース"},
-  {id:"theme",label:"テーマ切替"}
+  {id:"granted",label:"ACCESS GRANTED",key:"1"},
+  {id:"denied",label:"ACCESS DENIED",key:"2"},
+  {id:"alert",label:"警告アラート",key:"3"},
+  {id:"glitch",label:"グリッチ",key:"4"},
+  {id:"rain",label:"コード雨 加速",key:"5"},
+  {id:"logs",label:"ログ大量放出",key:"6"},
+  {id:"unlock",label:"ロック解除",key:"7"},
+  {id:"trace",label:"トレース",key:"8"},
+  {id:"theme",label:"テーマ切替",key:"9"},
+  {id:"satellite",label:"衛星追跡",key:"0"},
+  {id:"gps",label:"GPS三角測量",key:"Q"},
+  {id:"cctv",label:"防犯カメラ一覧",key:"W"},
+  {id:"thermal",label:"サーモグラフィー",key:"E"},
+  {id:"drone",label:"ドローン映像風",key:"R"},
+  {id:"face",label:"顔認証スキャン",key:"T"},
+  {id:"voice",label:"声紋照合",key:"Y"},
+  {id:"decrypt",label:"ファイル復号",key:"U"},
+  {id:"firewall",label:"ファイアウォール解析",key:"I"},
+  {id:"netmap",label:"ネットワーク構成図",key:"O"},
+  {id:"intercept",label:"信号傍受",key:"P"},
+  {id:"clone",label:"端末クローン進行",key:"A"},
+  {id:"cryptotrace",label:"暗号資産の送金追跡",key:"S"},
+  {id:"selfdestruct",label:"自己消去カウントダウン停止",key:"D"},
+  {id:"fakeid",label:"仮ID生成",key:"F"},
+  {id:"serverroom",label:"サーバールーム映像風",key:"G"}
 ];
 var fxAssigned="granted",fxTimers=[],fxRunId=0,fxDeniedCount=0,fxUnlockCount=0;
 function fxClearTimers(){fxTimers.forEach(clearTimeout);fxTimers=[]}
@@ -3371,6 +3462,380 @@ function hexDumpLine(addr){
   return "0x"+("00000000"+addr.toString(16)).slice(-8)+"  "
     +bytes.slice(0,8).join(" ")+"  "+bytes.slice(8).join(" ")
     +"  |"+ascii+"|";
+}
+/* ---------- extra fx variations (all fictional simulations) ---------- */
+function fxVizHead(left,right){
+  return '<div class="fx-viz"><div class="fx-viz-head"><span>'+esc(left)
+    +'</span><b>'+esc(right)+"</b></div>";
+}
+function fxVizBars(heights,hotFrom){
+  var per=Math.ceil(heights.length/3);
+  return '<div class="viz-bars">'+heights.map(function(h,i){
+    return '<i data-stage="'+Math.min(2,Math.floor(i/per))+'"'
+      +(hotFrom!=null&&i>=hotFrom?' class="hot"':"")
+      +' style="height:'+h+'%"></i>';
+  }).join("")+"</div>";
+}
+function fxVizRows(rows){
+  return '<div class="viz-rows">'+rows.map(function(r,i){
+    return '<div class="viz-row" data-stage="'+Math.min(2,i)+'">'
+      +'<span class="viz-tag">'+esc(r[0])+"</span><span"
+      +(r[3]?' data-stage="'+Math.min(2,i)+'" data-reveal="'+esc(r[3])+'"':"")+">"+esc(r[1])
+      +'</span><span class="viz-val"'
+      +(r[4]?' data-stage="'+Math.min(2,i)+'" data-reveal="'+esc(r[4])+'"':"")
+      +">"+esc(r[2])+"</span></div>";
+  }).join("")+"</div>";
+}
+var NEW_FX={
+  satellite:{
+    kicker:"ORBIT // satellite track",working:"TRACKING SATELLITE",result:"SATELLITE LOCKED",
+    steps:[["軌道を予測","架空衛星 NF-SAT-07 の通過時刻を計算"],
+           ["アンテナを向ける","仰角 42.6 度 / 方位 138.2 度"],
+           ["信号を捕捉","ダウンリンク同期 (架空)"]],
+    viz:function(){
+      return fxVizHead("NF-SAT-07 / ORBIT","架空")
+        +'<svg viewBox="0 0 320 96" aria-hidden="true">'
+        +'<ellipse class="viz-line" data-stage="0" cx="160" cy="52" rx="138" ry="34"/>'
+        +'<circle class="viz-node" data-stage="0" cx="160" cy="58" r="17"/>'
+        +'<text class="viz-txt" data-stage="0" x="146" y="62">EARTH</text>'
+        +'<line class="viz-line" data-stage="1" x1="160" y1="42" x2="252" y2="24"/>'
+        +'<g data-stage="2"><rect class="viz-node" x="244" y="14" width="18" height="12"/>'
+        +'<line class="viz-line" x1="244" y1="20" x2="228" y2="20"/><line class="viz-line" x1="262" y1="20" x2="278" y2="20"/></g>'
+        +'<text class="viz-txt" data-stage="2" x="232" y="42">NF-SAT-07</text>'
+        +'<text class="viz-txt" data-stage="1" x="14" y="90">SIGNAL <tspan id="satSignal">-118</tspan> dBm</text>'
+        +"</svg></div>";
+    },
+    onStep:function(i){var el=$("satSignal");if(el)el.textContent=["-118","-96","-74"][i]},
+    detail:function(){return [["対象","NF-SAT-07 (架空衛星)"],["高度","約 550 km (架空)"],
+      ["信号強度","-74 dBm"],["次の通過","約 94 分後 (架空)"]]}
+  },
+  gps:{
+    kicker:"POSITION // triangulation",working:"TRIANGULATING",result:"POSITION FIXED",
+    steps:[["衛星信号を受信","架空衛星 3 基から測距"],
+           ["三角測量を計算","交点を収束させる"],
+           ["誤差を補正","グリッド座標を確定 (架空)"]],
+    viz:function(){
+      return fxVizHead("GPS / 3 SATELLITES","架空グリッド")
+        +'<svg viewBox="0 0 320 100" aria-hidden="true">'
+        +'<circle class="viz-line" data-stage="0" cx="52" cy="24" r="34"/>'
+        +'<circle class="viz-line" data-stage="0" cx="268" cy="24" r="34"/>'
+        +'<circle class="viz-line" data-stage="1" cx="160" cy="92" r="34"/>'
+        +'<circle class="viz-node" data-stage="0" cx="52" cy="24" r="6"/>'
+        +'<circle class="viz-node" data-stage="0" cx="268" cy="24" r="6"/>'
+        +'<circle class="viz-node" data-stage="1" cx="160" cy="92" r="6"/>'
+        +'<text class="viz-txt" data-stage="0" x="34" y="14">SAT-A</text>'
+        +'<text class="viz-txt" data-stage="0" x="250" y="14">SAT-B</text>'
+        +'<text class="viz-txt" data-stage="1" x="142" y="84">SAT-C</text>'
+        +'<g data-stage="2"><circle class="viz-dot" cx="160" cy="52" r="4"/>'
+        +'<circle class="viz-line" cx="160" cy="52" r="13"/></g>'
+        +'<text class="viz-txt" data-stage="2" x="182" y="56">X-4421 / Y-0917</text>'
+        +"</svg></div>";
+    },
+    detail:function(){return [["座標","X-4421 / Y-0917 (架空グリッド)"],
+      ["推定誤差","± 3.2 m"],["使用衛星","3 基 (架空)"],["確定時刻",stampMs()]]}
+  },
+  cctv:{
+    kicker:"CAMERA // grid view",working:"LOADING CAMERAS",result:"CAMERAS ONLINE",
+    steps:[["カメラ一覧を取得","架空施設 A棟 / 4 台"],
+           ["映像を同期","時刻合わせとフレーム補正"],
+           ["動体を検知","通路エリアで動きあり (架空)"]],
+    viz:function(){
+      var cams=[["CAM 01","正面入口"],["CAM 02","通路"],["CAM 03","駐車場"],["CAM 04","屋上"]];
+      return fxVizHead("A棟 / CAMERA GRID","架空施設")
+        +'<div class="viz-grid cams">'+cams.map(function(c,i){
+          return '<div class="viz-tile" data-stage="'+Math.min(2,Math.floor(i/2))+'">'
+            +c[0]+" / "+c[1]+'<span class="rec"><i></i>REC</span>'
+            +'<span class="tile-shape"></span></div>';
+        }).join("")+"</div></div>";
+    },
+    detail:function(){return [["接続台数","4 / 4 台"],["動体検知","CAM 02 通路 (架空)"],
+      ["映像遅延","0.4 秒"],["確認時刻",stampMs()]]}
+  },
+  thermal:{
+    kicker:"SENSOR // thermography",working:"THERMAL SCAN",result:"HEAT SOURCE FOUND",
+    steps:[["赤外線センサーを起動","架空エリアを走査"],
+           ["温度分布を描画","低温から高温へ色分け"],
+           ["熱源を特定","最高温度の区画をマーク"]],
+    viz:function(){
+      var cells="";
+      for(var i=0;i<32;i++){
+        var dx=(i%8)-5,dy=(Math.floor(i/8)-1)*1.7;
+        var heat=Math.max(0,1-Math.sqrt(dx*dx+dy*dy)/4.4);
+        var hue=Math.round(220-220*heat),light=Math.round(22+28*heat);
+        cells+='<i data-stage="'+Math.min(2,Math.floor(i/11))+'" style="background:hsl('
+          +hue+',85%,'+light+'%)"></i>';
+      }
+      return fxVizHead("THERMAL / 赤外線","架空エリア")
+        +'<div class="viz-thermal">'+cells+"</div>"
+        +'<div class="fx-viz-head" style="margin:8px 0 0"><span>18.4 C</span>'
+        +'<b id="thermalMax">最高 -- C</b><span>36.8 C</span></div></div>';
+    },
+    onStep:function(i){var el=$("thermalMax");if(el)el.textContent="最高 "+["24.1","31.6","36.8"][i]+" C"},
+    detail:function(){return [["最高温度","36.8 C (架空)"],["熱源","区画 F-6 付近"],
+      ["走査範囲","架空エリア全域"],["完了時刻",stampMs()]]}
+  },
+  drone:{
+    kicker:"AERIAL // drone feed",working:"DRONE FEED",result:"TARGET IN FRAME",
+    steps:[["ドローンと接続","映像リンクを確立 (架空)"],
+           ["上空を旋回","高度を上げて全景を取得"],
+           ["対象をフレームイン","自動追尾を開始"]],
+    viz:function(){
+      return fxVizHead("DRONE CAM / LIVE","架空映像")
+        +'<div class="viz-hud">'
+        +'<span class="hud-block" data-stage="0" style="left:14%;top:52%;width:22%;height:34%"></span>'
+        +'<span class="hud-block" data-stage="0" style="right:12%;top:40%;width:18%;height:46%"></span>'
+        +'<span class="hud-block" data-stage="1" style="left:42%;top:64%;width:16%;height:24%"></span>'
+        +'<span class="hud-corner hc-tl"></span><span class="hud-corner hc-tr"></span>'
+        +'<span class="hud-corner hc-bl"></span><span class="hud-corner hc-br"></span>'
+        +'<span class="hud-cross" data-stage="2"></span>'
+        +'<span class="hud-meta" data-stage="1">ALT <span id="droneAlt">38</span> m<br>SPD 12.4 m/s</span>'
+        +'<span class="hud-meta r" data-stage="2">TRACKING<br>BATT 76%</span>'
+        +"</div></div>";
+    },
+    onStep:function(i){var el=$("droneAlt");if(el)el.textContent=["38","64","82"][i]},
+    detail:function(){return [["高度","82 m (架空)"],["追尾","自動追尾中"],
+      ["バッテリー","76%"],["映像","架空のドローン映像風"]]}
+  },
+  face:{
+    kicker:"BIOMETRIC // face scan",working:"FACE SCANNING",result:"FACE MATCHED",
+    steps:[["顔領域を検出","架空の顔モデルを読み込み"],
+           ["特徴点を抽出","ランドマーク 68 点を計測"],
+           ["照合","登録テンプレートと比較 (架空)"]],
+    viz:function(){
+      var pts=[[38,34],[66,34],[52,48],[40,66],[64,66],[52,78],[30,52],[74,52]];
+      return fxVizHead("FACE ID / SCAN","架空モデル")
+        +'<div class="viz-scan">'
+        +'<svg viewBox="0 0 104 104" aria-hidden="true">'
+        +'<ellipse class="viz-line" data-stage="0" cx="52" cy="54" rx="30" ry="38"/>'
+        +'<circle class="viz-node" data-stage="0" cx="41" cy="46" r="3"/>'
+        +'<circle class="viz-node" data-stage="0" cx="63" cy="46" r="3"/>'
+        +'<path class="viz-line" data-stage="1" d="M40 74 Q52 82 64 74"/></svg>'
+        +pts.map(function(p,i){
+          return '<span class="lm" data-stage="'+(i<4?1:2)+'" style="left:'
+            +p[0]+'px;top:'+p[1]+'px"></span>';
+        }).join("")
+        +'<span class="scan-line"></span></div></div>';
+    },
+    detail:function(){return [["照合結果","一致 (架空モデル)"],["類似度","96.4%"],
+      ["特徴点","68 点"],["対象","実在の人物ではありません"]]}
+  },
+  voice:{
+    kicker:"BIOMETRIC // voiceprint",working:"VOICEPRINT MATCH",result:"VOICE MATCHED",
+    steps:[["音声波形を取得","架空の音声サンプルを解析"],
+           ["声紋を抽出","周波数パターンを数値化"],
+           ["照合","登録声紋と比較 (架空)"]],
+    viz:function(){
+      return fxVizHead("VOICEPRINT / 波形","架空サンプル")
+        +fxVizBars([22,38,55,80,64,92,70,44,58,86,100,74,50,66,88,60,40,72,95,68,46,30,52,36])
+        +'<div class="fx-viz-head" style="margin:8px 0 0"><span>照合率</span>'
+        +'<b id="voiceMatch">-- %</b></div></div>';
+    },
+    onStep:function(i){var el=$("voiceMatch");if(el)el.textContent=["41.2","78.6","96.4"][i]+" %"},
+    detail:function(){return [["照合結果","一致 (架空サンプル)"],["照合率","96.4%"],
+      ["サンプル長","3.2 秒"],["対象","実在の人物ではありません"]]}
+  },
+  decrypt:{
+    kicker:"CRYPTO // file decrypt",working:"DECRYPTING FILES",result:"FILES DECRYPTED",
+    steps:[["暗号化ファイルを検出","架空ファイル 3 件"],
+           ["鍵を適用","セッション鍵で復号処理"],
+           ["整合性を確認","ハッシュ照合 OK"]],
+    viz:function(){
+      return fxVizHead("VAULT / 復号キュー","架空ファイル")
+        +fxVizRows([
+          ["FILE 1","manifest_07.enc","復号中","manifest_07.txt","復号完了"],
+          ["FILE 2","route_map.enc","待機","route_map.svg","復号完了"],
+          ["FILE 3","ops_note.enc","待機","ops_note.txt","復号完了"]
+        ])+"</div>";
+    },
+    detail:function(){return [["復号件数","3 件 (架空ファイル)"],
+      ["整合性","SHA-256 照合 OK"],["完了時刻",stampMs()]]}
+  },
+  firewall:{
+    kicker:"DEFENSE // firewall",working:"ANALYZING FIREWALL",result:"RULES MAPPED",
+    steps:[["境界ルールを確認","架空ネットワークの構成を把握"],
+           ["許可ポートを列挙","公開サービスの棚卸し"],
+           ["構成図を生成","防御レイヤーを可視化"]],
+    viz:function(){
+      return fxVizHead("FIREWALL / LAYERS","架空ネットワーク")
+        +fxVizRows([
+          ["LAYER 1","境界ファイアウォール","稼働中"],
+          ["LAYER 2","WAF / 検知ルール 128 件","稼働中"],
+          ["LAYER 3","内部セグメント分離","稼働中"]
+        ])+"</div>";
+    },
+    detail:function(){return [["防御レイヤー","3 層 (架空)"],["検知ルール","128 件"],
+      ["公開ポート","443 / 8443 のみ"],["状態","異常なし"]]}
+  },
+  netmap:{
+    kicker:"NETWORK // topology",working:"MAPPING NETWORK",result:"TOPOLOGY READY",
+    steps:[["ノードを発見","架空ネットワークを走査"],
+           ["接続関係を解析","リンクと経路を特定"],
+           ["構成図を描画","全体像を可視化"]],
+    viz:function(){
+      return fxVizHead("TOPOLOGY / 構成図","架空ネットワーク")
+        +'<svg viewBox="0 0 320 100" aria-hidden="true">'
+        +'<line class="viz-line" data-stage="1" x1="160" y1="50" x2="52" y2="26"/>'
+        +'<line class="viz-line" data-stage="1" x1="160" y1="50" x2="268" y2="26"/>'
+        +'<line class="viz-line" data-stage="1" x1="160" y1="50" x2="70" y2="82"/>'
+        +'<line class="viz-line" data-stage="2" x1="160" y1="50" x2="252" y2="82"/>'
+        +'<circle class="viz-node" data-stage="0" cx="160" cy="50" r="15"/>'
+        +'<text class="viz-txt" data-stage="0" x="148" y="54">CORE</text>'
+        +'<circle class="viz-node" data-stage="1" cx="52" cy="26" r="10"/>'
+        +'<text class="viz-txt" data-stage="1" x="40" y="14">GW</text>'
+        +'<circle class="viz-node" data-stage="1" cx="268" cy="26" r="10"/>'
+        +'<text class="viz-txt" data-stage="1" x="252" y="14">RELAY</text>'
+        +'<circle class="viz-node" data-stage="1" cx="70" cy="82" r="10"/>'
+        +'<text class="viz-txt" data-stage="1" x="56" y="98">CACHE</text>'
+        +'<circle class="viz-node" data-stage="2" cx="252" cy="82" r="10"/>'
+        +'<text class="viz-txt" data-stage="2" x="240" y="98">VAULT</text>'
+        +"</svg></div>";
+    },
+    detail:function(){return [["ノード数","5 台 (架空)"],["リンク","4 本 / 全て正常"],
+      ["中核","CORE スイッチ"],["描画時刻",stampMs()]]}
+  },
+  intercept:{
+    kicker:"SIGNAL // intercept",working:"SIGNAL ANALYSIS",result:"SIGNAL DECODED",
+    steps:[["周波数帯を走査","架空の信号帯をスキャン"],
+           ["信号を分離","ノイズから搬送波を抽出"],
+           ["復調","データ列へ変換 (架空)"]],
+    viz:function(){
+      return fxVizHead("SPECTRUM / 周波数","架空信号")
+        +fxVizBars([14,20,18,26,22,34,30,88,96,72,40,28,24,32,26,20,38,30,22,18,16,24,20,15],7)
+        +'<div class="fx-viz-head" style="margin:8px 0 0"><span>搬送波</span>'
+        +'<b id="interceptFreq">走査中</b></div></div>';
+    },
+    onStep:function(i){var el=$("interceptFreq");
+      if(el)el.textContent=["走査中","検出: CH-07","復調完了 (架空)"][i]},
+    detail:function(){return [["チャンネル","CH-07 (架空)"],["信号品質","92%"],
+      ["内容","架空のデータ列"],["復調時刻",stampMs()]]}
+  },
+  clone:{
+    kicker:"DEVICE // clone",working:"CLONING DEVICE",result:"CLONE COMPLETE",
+    steps:[["元端末を読み取り","架空端末 NF-PHONE-01"],
+           ["データを転送","設定とファイルを複製"],
+           ["検証","チェックサム照合 OK"]],
+    viz:function(){
+      return fxVizHead("DEVICE CLONE","架空端末")
+        +'<div class="viz-clone">'
+        +'<div class="viz-device" data-stage="0">NF-PHONE-01<br>元端末</div>'
+        +'<div class="viz-arrow" data-stage="1">&gt;&gt;&gt;</div>'
+        +'<div class="viz-device" data-stage="1">NF-PHONE-02<br>'
+        +'<span id="clonePct">0%</span>'
+        +'<div class="dev-bar"><i id="cloneBar" style="width:0%"></i></div></div>'
+        +"</div></div>";
+    },
+    onStep:function(i){
+      var pct=["34%","67%","100%"][i],bar=$("cloneBar"),label=$("clonePct");
+      if(bar)bar.style.width=pct;
+      if(label)label.textContent=pct;
+    },
+    detail:function(){return [["複製先","NF-PHONE-02 (架空端末)"],
+      ["転送量","18.4 GB (架空)"],["検証","チェックサム一致"]]}
+  },
+  cryptotrace:{
+    kicker:"LEDGER // tx trace",working:"TRACING TRANSFER",result:"TRANSFER TRACED",
+    steps:[["取引を検出","架空トークン NF-COIN の送金"],
+           ["経路を追跡","ウォレット間を辿る (架空)"],
+           ["到達先を特定","最終ウォレットを確定"]],
+    viz:function(){
+      return fxVizHead("NF-COIN / 送金経路","架空トークン")
+        +'<div class="viz-chain">'
+        +'<div class="viz-block" data-stage="0"><b>WALLET A</b>'+hexId(6)+'…</div>'
+        +'<span class="viz-arrow" data-stage="1">&gt;</span>'
+        +'<div class="viz-block" data-stage="1"><b>RELAY</b>'+hexId(6)+'…</div>'
+        +'<span class="viz-arrow" data-stage="2">&gt;</span>'
+        +'<div class="viz-block" data-stage="2"><b>WALLET B</b>'+hexId(6)+'…</div>'
+        +"</div></div>";
+    },
+    detail:function(){return [["送金額","12.5 NF-COIN (架空)"],
+      ["経由","ウォレット 3 件"],["承認","6 / 6 ブロック"],
+      ["対象","実在の口座ではありません"]]}
+  },
+  selfdestruct:{
+    cls:"alertfx",kicker:"SYSTEM // self destruct",working:"COUNTDOWN RUNNING",
+    result:"COUNTDOWN STOPPED",sound:"ok",
+    steps:[["自己消去シーケンスを検知","架空システムの警告"],
+           ["停止コードを照合","管理者権限を確認"],
+           ["カウントダウンを停止","消去処理を中止"]],
+    viz:function(){
+      return fxVizHead("SELF DESTRUCT / 自己消去","架空システム")
+        +'<div class="viz-count" id="fxCount" data-stage="0">00:08</div>'
+        +'<div class="fx-viz-head" style="margin:6px 0 0;justify-content:center">'
+        +'<span id="fxCountNote">消去までカウントダウン中</span></div></div>';
+    },
+    onStep:function(i){var el=$("fxCount");
+      if(el)el.textContent=["00:06","00:04","00:02"][i]},
+    onDone:function(){
+      var el=$("fxCount"),note=$("fxCountNote");
+      if(el){el.textContent="00:02";el.classList.add("stopped")}
+      if(note)note.textContent="停止完了 — データは無事";
+    },
+    detail:function(){return [["残り時間","00:02 で停止"],["消去処理","中止済み"],
+      ["対象","架空システム"],["停止時刻",stampMs()]]}
+  },
+  fakeid:{
+    kicker:"IDENTITY // temp id",working:"ISSUING TEMP ID",result:"TEMP ID ISSUED",
+    steps:[["仮IDを生成","架空の識別番号を発行"],
+           ["権限を付与","一時アクセス LEVEL-1"],
+           ["カードを発行","有効期限 15 分"]],
+    viz:function(){
+      return fxVizHead("TEMP ID CARD","架空ID")
+        +'<div class="viz-card" data-stage="0">'
+        +'<div class="card-photo">NF</div>'
+        +'<div class="card-lines">ID <b data-stage="1">NF-'+hexId(8).toUpperCase()+'</b><br>'
+        +'NAME <b>GUEST_07</b><br>'
+        +'<span data-stage="2">CLEARANCE <b>LEVEL-1</b> / 15 MIN</span></div></div>'
+        +'<div class="viz-barcode" data-stage="2"></div></div>';
+    },
+    detail:function(){return [["種別","一時ID (架空)"],["権限","LEVEL-1"],
+      ["有効期限","15 分"],["対象","実在の身分証ではありません"]]}
+  },
+  serverroom:{
+    kicker:"FACILITY // server room",working:"SERVER ROOM FEED",result:"ALL RACKS NOMINAL",
+    steps:[["ラック列を走査","架空データセンター B2"],
+           ["稼働ランプを確認","全ラック応答あり"],
+           ["温度を計測","冷却は正常範囲"]],
+    viz:function(){
+      var racks=["RACK A1","RACK A2","RACK B1","RACK B2"];
+      return fxVizHead("DATA CENTER B2","架空施設")
+        +'<div class="viz-racks">'+racks.map(function(r,i){
+          var lights="";
+          for(var j=0;j<8;j++)lights+="<i></i>";
+          return '<div class="viz-rack" data-stage="'+Math.min(2,Math.floor(i/2))+'">'
+            +r+'<div class="lights">'+lights+"</div></div>";
+        }).join("")+"</div>"
+        +'<div class="fx-viz-head" style="margin:8px 0 0"><span>室温</span>'
+        +'<b id="rackTemp">計測中</b><span>負荷 62%</span></div></div>';
+    },
+    onStep:function(i){var el=$("rackTemp");
+      if(el)el.textContent=["計測中","21.8 C","21.6 C / 正常"][i]},
+    detail:function(){return [["ラック","4 列 / 全て正常 (架空)"],
+      ["室温","21.6 C"],["負荷","62%"],["確認時刻",stampMs()]]}
+  }
+};
+function runNewFx(id){
+  var d=NEW_FX[id];
+  if(!d)return false;
+  fxSequence({
+    cls:d.cls,kicker:d.kicker,workingTitle:d.working,steps:d.steps,
+    extraHtml:d.viz(),stepMs:580,detail:d.detail(),
+    resultTitle:d.result,note:d.note,sound:d.sound,
+    onStep:function(i){
+      $$("#fxExtra [data-stage]").forEach(function(el){
+        if(+el.getAttribute("data-stage")<=i){
+          el.classList.add("on");
+          var rv=el.getAttribute("data-reveal");
+          if(rv)el.textContent=rv;
+        }
+      });
+      if(d.onStep)d.onStep(i);
+    },
+    onDone:function(){
+      $$("#fxExtra [data-stage]").forEach(function(el){el.classList.add("on")});
+      if(d.onDone)d.onDone();
+    }
+  });
+  return true;
 }
 function runFx(id){
   switch(id){
@@ -3590,7 +4055,7 @@ function runFx(id){
       });
       break}
     default:
-      runFx("granted");
+      if(!runNewFx(id))runFx("granted");
   }
 }
 function glitchBurst(){
@@ -3633,7 +4098,7 @@ function fxAssignLabel(){
     b.classList.toggle("assigned",b.dataset.dfx===fxAssigned);
   });
 }
-function bindFxButton(b,getId){
+function bindFxButton(b,getId,onTap){
   var pressTimer=null,longPressed=false;
   b.addEventListener("pointerdown",function(){
     longPressed=false;
@@ -3653,6 +4118,7 @@ function bindFxButton(b,getId){
   });
   b.addEventListener("click",function(){
     if(longPressed){longPressed=false;return}
+    if(onTap)onTap();
     runFx(getId());
   });
 }
@@ -3662,7 +4128,7 @@ function buildFxUI(){
   }).join("");
   $("fxAssign").value=fxAssigned;
   $("fxTable").innerHTML=FX_LIST.map(function(f,i){
-    return '<button data-fx="'+f.id+'"><span class="fx-key">OPTION + '+(i+1)+"</span>"+esc(f.label)+"</button>";
+    return '<button data-fx="'+f.id+'"><span class="fx-key">OPTION + '+f.key+"</span>"+esc(f.label)+"</button>";
   }).join("");
   $$("#fxTable button").forEach(function(b){
     bindFxButton(b,function(){return b.dataset.fx});
@@ -3694,7 +4160,7 @@ var AUTO_FX_FREQ={
   high:{first:[4500,7000],next:[14000,22000]}
 };
 /* strong effects (denied / alert) are weighted down */
-var AUTO_FX_WEIGHTS={granted:3,denied:1,alert:1,glitch:3,rain:3,logs:2,unlock:3,trace:3,theme:2};
+var AUTO_FX_WEIGHTS={granted:3,denied:1,alert:1,glitch:3,rain:3,logs:2,unlock:3,trace:3,theme:2,satellite:3,gps:3,cctv:3,thermal:3,drone:3,face:3,voice:3,decrypt:3,firewall:2,netmap:3,intercept:3,clone:3,cryptotrace:2,selfdestruct:1,fakeid:2,serverroom:3};
 var autoFx={on:false,freq:"low",timer:null,lastId:""};
 function autoFxDelay(first){
   var range=AUTO_FX_FREQ[autoFx.freq][first?"first":"next"];
@@ -3757,12 +4223,18 @@ document.addEventListener("keydown",function(e){
   var tag=(e.target&&e.target.tagName)||"";
   var typing=tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT"||e.target.isContentEditable;
   if(e.altKey&&!e.ctrlKey&&!e.metaKey){
-    var num=parseInt(e.key,10);
-    if(isNaN(num)&&/^Digit[1-9]$/.test(e.code||""))num=+e.code.slice(5);
-    if(num>=1&&num<=9){
-      e.preventDefault();
-      runFx(FX_LIST[num-1].id);
-      return;
+    var keyName="";
+    if(/^Digit[0-9]$/.test(e.code||""))keyName=e.code.slice(5);
+    else if(/^Key[A-Z]$/.test(e.code||""))keyName=e.code.slice(3);
+    else if(/^[0-9a-zA-Z]$/.test(e.key||""))keyName=e.key.toUpperCase();
+    if(keyName){
+      var hitFx=null;
+      FX_LIST.forEach(function(f){if(f.key===keyName)hitFx=f});
+      if(hitFx){
+        e.preventDefault();
+        runFx(hitFx.id);
+        return;
+      }
     }
     if(e.key==="Alt"||e.code==="AltLeft"||e.code==="AltRight"){
       e.preventDefault();
@@ -4590,10 +5062,10 @@ $("drawerFxAssign").addEventListener("change",function(){
   toast("Optionキー単体: "+this.options[this.selectedIndex].text);
 });
 $("drawerFxTable").innerHTML=FX_LIST.map(function(f,i){
-  return '<button data-dfx="'+f.id+'"><span class="fx-key">OPTION + '+(i+1)+"</span>"+esc(f.label)+"</button>";
+  return '<button data-dfx="'+f.id+'"><span class="fx-key">OPTION + '+f.key+"</span>"+esc(f.label)+"</button>";
 }).join("");
 $$("#drawerFxTable button").forEach(function(b){
-  bindFxButton(b,function(){return b.dataset.dfx});
+  bindFxButton(b,function(){return b.dataset.dfx},function(){closeDrawer()});
 });
 $("drawerDeviceMode").addEventListener("change",function(){
   deviceOverride=this.value;$("deviceMode").value=deviceOverride;
