@@ -256,7 +256,7 @@ nav.tabbar{grid-template-columns:repeat(6,1fr)}
 .typer-granted{position:absolute;inset:0;display:none;place-items:center;background:rgba(2,10,6,.82);text-align:center;padding:20px;z-index:3}
 .typer-granted.show{display:grid}
 .typer-granted .g-title{font-family:var(--mono);font-size:clamp(28px,8vw,48px);font-weight:700;letter-spacing:.16em;color:var(--acc);text-shadow:0 0 30px var(--acc-dim)}
-.typer-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.typer-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:12px 0}
 .wiki-item{display:block;width:100%;text-align:left;background:var(--panel2);border:1px solid rgba(255,255,255,.1);border-left:3px solid var(--acc);color:var(--ink);padding:13px 14px;margin-bottom:9px}
 .wiki-item b{font-size:16px}
 .wiki-item p{margin:6px 0 0;color:#b9d8c8;font-size:13px;line-height:1.6}
@@ -305,10 +305,8 @@ nav.tabbar{grid-template-columns:repeat(6,1fr)}
 #fxOverlay.denied #fxTitle,#fxOverlay.alertfx #fxTitle{color:var(--bad)}
 
 body.fx-invert{filter:invert(1) hue-rotate(180deg)}
-.option-row{display:grid;grid-template-columns:1fr auto;gap:9px;margin-top:12px}
-#optionBtn{min-height:64px;font-family:var(--mono);font-size:18px;font-weight:700;letter-spacing:.22em;background:var(--acc-dim);border:2px solid var(--acc);color:var(--acc);touch-action:manipulation;user-select:none;-webkit-user-select:none}
-#optionBtn:active{background:var(--acc);color:#02120a}
-#fxPickBtn{min-height:64px;padding:0 18px}
+.option-row{display:grid;grid-template-columns:1fr;gap:9px;margin-top:12px}
+#fxPickBtn{min-height:52px;padding:0 18px}
 .fx-table{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:12px}
 .fx-table button{text-align:left;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.15);color:var(--ink);padding:11px 12px;min-height:54px;font-size:13px;font-weight:700}
 .fx-table button .fx-key{display:block;font-family:var(--mono);font-size:11px;color:var(--acc);letter-spacing:.12em;margin-bottom:3px}
@@ -575,7 +573,6 @@ body[data-device="tablet"] #drawer,body[data-device="pc"] #drawer{width:min(392p
 .fx-panel{width:min(560px,calc(94vw / var(--ui-zoom,1)));max-height:100%}
 #alertBox{width:min(320px,calc(92vw / var(--ui-zoom,1)));max-height:calc(100dvh / var(--ui-zoom,1) - 80px);overflow-y:auto}
 #toast{max-width:calc(92vw / var(--ui-zoom,1))}
-.typer-full-ui .full-stats{max-width:52%}
 html[data-zoom-level="high"] #deviceBadge,html[data-zoom-level="high"] #currentViewName{display:none!important}
 html[data-zoom-level="high"] .typer-granted{place-items:start center;overflow-y:auto}
 @container (max-width:230px){
@@ -584,17 +581,13 @@ html[data-zoom-level="high"] .typer-granted{place-items:start center;overflow-y:
   .drawer-zoom-actions{grid-template-columns:1fr}
   .drawer-nav{grid-template-columns:1fr}
 }
-body.typer-full #typerCode{font-size:14px;padding:76px 16px 104px}
+body.typer-full #typerCode{font-size:14px;padding:76px 16px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 @media(min-width:700px){body.typer-full #typerCode{font-size:15px;padding-left:28px;padding-right:28px}}
-body.typer-full .typer-hint{bottom:88px}
+body.typer-full .typer-hint{bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
 .typer-full-ui{display:none}
 body.typer-full .typer-full-ui{display:block}
 .typer-full-ui .full-exit{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));left:12px;z-index:5;min-height:50px;padding:0 20px;background:rgba(4,12,16,.58);border:1px solid var(--acc-line);color:var(--acc);font-size:15px;font-weight:700;letter-spacing:.12em;backdrop-filter:blur(6px)}
 .typer-full-ui .full-exit:active{background:var(--acc);color:#02120a}
-.typer-full-ui .full-option{position:absolute;right:12px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:5;min-height:58px;padding:0 24px;background:rgba(4,12,16,.58);border:2px solid var(--acc);color:var(--acc);font-family:var(--mono);font-size:17px;font-weight:700;letter-spacing:.2em;backdrop-filter:blur(6px);touch-action:manipulation;user-select:none;-webkit-user-select:none}
-.typer-full-ui .full-option:active{background:var(--acc);color:#02120a}
-.typer-full-ui .full-stats{position:absolute;left:12px;bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:4;max-width:52vw;padding:9px 12px;background:rgba(4,12,16,.5);border:1px solid rgba(255,255,255,.14);font-family:var(--mono);font-size:12px;color:var(--mut);letter-spacing:.06em;pointer-events:none;backdrop-filter:blur(6px)}
-.typer-full-ui .full-stats b{color:var(--acc);font-weight:700}
 
 /* ===== calm typer + auto fx ===== */
 .typer-controls{display:grid;gap:8px;margin:0 0 12px}
@@ -627,8 +620,6 @@ body.typer-full .typer-full-ui{display:block}
   #fxOverlay{justify-items:end;padding-right:20px}
   .fx-panel{width:min(460px,calc(94vw / var(--ui-zoom,1)))}
 }
-.typer-full-ui .full-autofx{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:12px;z-index:5;min-height:50px;padding:0 16px;background:rgba(4,12,16,.58);border:1px solid rgba(255,255,255,.24);color:var(--mut);font-size:13px;font-weight:700;letter-spacing:.08em;backdrop-filter:blur(6px)}
-.typer-full-ui .full-autofx.on{background:var(--acc);border-color:var(--acc);color:#02120a}
 
 </style>
 </head>
@@ -691,7 +682,7 @@ body.typer-full .typer-full-ui{display:block}
 <!-- TYPER -->
 <section class="view" id="view-typer">
   <h1 class="view-title">打って遊ぶ<span class="real-tag">TAP / TYPE</span></h1>
-  <p class="view-lead" style="font-size:16px;color:var(--ink);font-weight:700">画面を連打するか、キーを打つだけ。コードが勝手に出てくる。</p>
+  <p class="view-lead" style="font-size:16px;color:var(--ink);font-weight:700">画面を連打するか、キーを打つだけ。打っている間だけコードが出てくる。</p>
   <div class="chips" id="typerKindChips" style="margin:0 0 12px">
     <button class="chip on" data-kind="normal">ふつうのコード</button>
     <button class="chip" data-kind="network">ネットワーク風</button>
@@ -724,48 +715,38 @@ body.typer-full .typer-full-ui{display:block}
         <div style="text-align:left;font-size:14px;font-weight:700;line-height:1.65;margin:14px auto 4px;max-width:340px">
           1. 始め方を選ぶ<br>
           2. 画面を連打 / キーを打つ<br>
-          3. コードが流れて、たまると ACCESS GRANTED
+          3. 打っている間だけコードが流れる
         </div>
-        <p class="mono" style="color:var(--mut);line-height:1.6;margin:0 0 18px;font-size:13px">演出は OPTION ボタン、または Option / Alt キー。<br>Option + 1〜9 でも出せる。</p>
+        <p class="mono" style="color:var(--mut);line-height:1.6;margin:0 0 18px;font-size:13px">演出は Option / Alt キー、または自動演出。<br>Option + 1〜9 でも出せる。</p>
         <div class="typer-start-actions">
           <button class="btn" id="typerFullStartBtn">画面いっぱいで始める</button>
           <button class="btn ghost" id="typerStartBtn">通常画面でスタート</button>
         </div>
       </div>
     </div>
-    <div class="typer-granted" id="typerGranted">
-      <div id="typerGrantedBody" style="width:100%"></div>
-    </div>
     <div class="typer-full-ui" id="typerFullUi">
       <button class="full-exit" id="typerFullExit" aria-label="画面いっぱい表示を終了して戻る">戻る</button>
-      <button class="full-autofx" id="typerFullAutoFx" data-auto-fx-toggle aria-pressed="false" aria-label="自動演出の切替">自動演出: OFF</button>
-      <div class="full-stats" id="typerFullStats">行数 <b>0</b> / 進捗 <b>0%</b></div>
-      <button class="full-option" id="typerFullOption" aria-label="演出を出す">OPTION</button>
     </div>
   </div>
   <div class="typer-statusbar" id="typerStatus"></div>
   <div class="typer-stats">
     <div class="hud-cell"><div class="h-label">速さ / 分</div><div class="h-val" id="typerSpeed">0</div></div>
     <div class="hud-cell"><div class="h-label">行数</div><div class="h-val" id="typerLines">0</div></div>
-    <div class="hud-cell"><div class="h-label">進み具合</div><div class="h-val" id="typerPct">0%</div></div>
   </div>
-  <div class="bar"><i id="typerBar"></i></div>
   <div class="option-row">
-    <button id="optionBtn" aria-label="演出を出す">OPTION</button>
     <button class="btn ghost" id="fxPickBtn">演出を選ぶ</button>
   </div>
-  <p class="mono mut" style="font-size:12px;line-height:1.6;margin:10px 0 0">キーボードなら <b class="acc">Option</b>（Windowsは <b class="acc">Alt</b>）キーで演出。Option + 1〜9 で直接出せる。長押しでも演出を選べる。</p>
+  <p class="mono mut" style="font-size:12px;line-height:1.6;margin:10px 0 0">キーボードなら <b class="acc">Option</b>（Windowsは <b class="acc">Alt</b>）キーで演出。Option + 1〜9 で直接出せる。</p>
   <div class="panel" id="fxPanel" style="display:none;margin-top:12px">
-    <div class="panel-head">OPTION 演出<span class="ph-right">タップで即出す / 長押しで割り当て</span></div>
+    <div class="panel-head">演出<span class="ph-right">タップで即出す / 長押しで割り当て</span></div>
     <div class="panel-body">
-      <label class="flabel" for="fxAssign">OPTIONキー単体で出す演出（このタブの間だけ覚える）</label>
+      <label class="flabel" for="fxAssign">Optionキー単体で出す演出（このタブの間だけ覚える）</label>
       <select class="big-select" id="fxAssign"></select>
       <div class="fx-table" id="fxTable"></div>
     </div>
   </div>
   <div class="big-btn-row">
     <button class="btn" id="typerFullBtn">画面いっぱいにする</button>
-    <button class="btn ghost" id="typerAutoBtn">自動で出す: OFF</button>
     <button class="btn ghost" id="typerSoundBtn">打つ音: OFF</button>
     <button class="btn ghost" id="typerResetBtn">最初から</button>
   </div>
@@ -1287,13 +1268,13 @@ body.typer-full .typer-full-ui{display:block}
     <div class="section-label">機能</div>
     <div class="drawer-nav" id="drawerNav"></div>
     <div class="section-label">今のコード</div>
-    <p class="mono mut" id="drawerStats" style="font-size:12px;margin:0 0 8px">行数 0 / 速さ 0 文字/分 / 進み具合 0%</p>
+    <p class="mono mut" id="drawerStats" style="font-size:12px;margin:0 0 8px">行数 0 / 速さ 0 文字/分</p>
     <pre id="drawerCode">まだコードがない。「打って遊ぶ」で連打するとここに出る。</pre>
     <div class="big-btn-row" style="grid-template-columns:1fr 1fr">
       <button class="btn ghost" id="drawerCopyCode">コードをコピー</button>
       <button class="btn ghost" id="drawerClearCode">コードを消す</button>
     </div>
-    <div class="section-label">OPTION 演出</div>
+    <div class="section-label">演出</div>
     <div class="typer-controls" style="margin-bottom:4px">
       <div class="control-row">
         <span class="control-label">文字の速さ</span>
@@ -1317,7 +1298,7 @@ body.typer-full .typer-full-ui{display:block}
       </div>
       <p class="zoom-note" style="margin-top:0">自動演出をONにすると、打っていなくても時々演出が出る。出た演出は数秒で自動的に消える。</p>
     </div>
-    <label class="flabel" for="drawerFxAssign">OPTIONキー単体で出す演出</label>
+    <label class="flabel" for="drawerFxAssign">Optionキー単体で出す演出</label>
     <select class="big-select" id="drawerFxAssign"></select>
     <div class="fx-table" id="drawerFxTable"></div>
     <div class="section-label">端末</div>
@@ -1641,12 +1622,7 @@ $("typerFullBtn").addEventListener("click",function(){
 $("typerFullExit").addEventListener("click",function(e){
   e.stopPropagation();exitTyperFull();
 });
-$("typerFullOption").addEventListener("click",function(e){
-  e.stopPropagation();runFx(fxAssigned);
-});
-["typerFullExit","typerFullOption","typerFullAutoFx"].forEach(function(id){
-  $(id).addEventListener("pointerdown",function(e){e.stopPropagation()});
-});
+$("typerFullExit").addEventListener("pointerdown",function(e){e.stopPropagation()});
 document.addEventListener("keydown",function(e){
   if(e.key==="Escape"&&typerFull&&!$("fxOverlay").classList.contains("show"))exitTyperFull();
 });
@@ -3044,7 +3020,7 @@ var TYPER_SPEEDS={
   normal:{perTap:9,rate:64},
   fast:{perTap:16,rate:120}
 };
-var typer={kind:"normal",speed:"normal",pos:0,line:0,srcLine:0,total:0,goal:1400,taps:[],auto:null,sound:false,granted:false,started:false,plain:"",curEl:null,nextLogAt:18,sessionId:"",pending:0,credit:0,raf:0,lastFrame:0,lastClick:0};
+var typer={kind:"normal",speed:"normal",pos:0,line:0,srcLine:0,total:0,taps:[],sound:false,started:false,plain:"",curEl:null,nextLogAt:18,sessionId:"",pending:0,credit:0,raf:0,lastFrame:0,lastClick:0,lastInput:0};
 function hexId(n){var s="",c="0123456789abcdef";for(var i=0;i<(n||8);i++)s+=c[Math.floor(Math.random()*16)];return s}
 function stampMs(){var d=new Date();return pad(d.getHours())+":"+pad(d.getMinutes())+":"+pad(d.getSeconds())+"."+("00"+d.getMilliseconds()).slice(-3)}
 function fakeIp2(){return "10."+rnd(40,60)+"."+rnd(0,15)+"."+rnd(2,250)}
@@ -3088,13 +3064,11 @@ function typerStatus(){
   if(el)el.innerHTML="<span>file <b>"+esc(TYPER_FILES[typer.kind])+"</b></span><span>session <b>"+(typer.sessionId||"--------")+"</b></span><span>node <b>relay-07</b></span><span>tls <b>1.3</b></span><span>state <b>"+(typer.started?"STREAMING":"IDLE")+"</b></span>";
 }
 function typerReset(){
-  typer.pos=0;typer.line=0;typer.srcLine=0;typer.total=0;typer.taps=[];typer.granted=false;typer.started=false;typer.plain="";typer.curEl=null;typer.nextLogAt=rnd(16,24);typer.sessionId=hexId(8);
-  typer.pending=0;typer.credit=0;typer.goal=1400;
+  typer.pos=0;typer.line=0;typer.srcLine=0;typer.total=0;typer.taps=[];typer.started=false;typer.plain="";typer.curEl=null;typer.nextLogAt=rnd(16,24);typer.sessionId=hexId(8);
+  typer.pending=0;typer.credit=0;typer.lastInput=0;
   if(typer.raf){cancelAnimationFrame(typer.raf);typer.raf=0}
-  if(typer.auto){clearInterval(typer.auto);typer.auto=null;$("typerAutoBtn").textContent="自動で出す: OFF"}
   $("typerScreen").scrollTop=0;
   $("typerCode").innerHTML='<span class="typer-cursor"></span>';
-  $("typerGranted").classList.remove("show");
   $("typerStart").classList.add("show");
   $("typerHint").style.display="none";
   typerStats();typerStatus();
@@ -3115,11 +3089,6 @@ function typerStats(){
   var speed=typer.taps.length*6*TYPER_SPEEDS[typer.speed].perTap;
   $("typerSpeed").textContent=speed;
   $("typerLines").textContent=typer.line;
-  var pct=Math.min(100,Math.round(typer.total/typer.goal*100));
-  $("typerPct").textContent=pct+"%";
-  $("typerBar").style.width=pct+"%";
-  var fullStats=$("typerFullStats");
-  if(fullStats)fullStats.innerHTML="行数 <b>"+typer.line+"</b> / 進捗 <b>"+pct+"%</b>";
 }
 function typerNewLineEl(){
   var pre=$("typerCode");
@@ -3139,13 +3108,17 @@ function typerInsertLog(){
 }
 /* A tap only queues a few characters; a rAF loop reveals them gradually
    (like real typing) and eases the scroll, so text never pops in bulk.
-   Fast tapping builds a backlog that raises the reveal rate a little,
-   capped, so the display catches up smoothly instead of jumping. */
+   The backlog only drains while input keeps coming: once the user stops
+   for a short moment, any unrevealed characters are discarded so the
+   code stops with the input instead of flowing on by itself. Resuming
+   input simply continues from the same spot. There is no goal or
+   progress: the code continues for as long as the user keeps typing. */
+var TYPER_IDLE_MS=300;
 function typerAdvance(){
-  if($("typerGranted").classList.contains("show"))return;
   var now=Date.now();
+  typer.lastInput=now;
   typer.taps.push(now);
-  typer.pending=Math.min(320,typer.pending+TYPER_SPEEDS[typer.speed].perTap);
+  typer.pending=Math.min(160,typer.pending+TYPER_SPEEDS[typer.speed].perTap);
   $("typerHint").style.display="none";
   if(typer.sound&&now-typer.lastClick>50){typer.lastClick=now;sfxClick()}
   typerStats();
@@ -3160,6 +3133,11 @@ function typerLoop(ts){
   typer.raf=0;
   var dt=typer.lastFrame?Math.min(50,ts-typer.lastFrame):16;
   typer.lastFrame=ts;
+  var idle=Date.now()-typer.lastInput>TYPER_IDLE_MS;
+  if(idle&&typer.pending>0){
+    /* input stopped: drop the backlog, do not keep streaming */
+    typer.pending=0;typer.credit=0;
+  }
   if(typer.pending>0){
     var cfg=TYPER_SPEEDS[typer.speed];
     var rate=cfg.rate*(1+Math.min(typer.pending,180)/180*0.85);
@@ -3179,8 +3157,12 @@ function typerLoop(ts){
   var target=Math.max(0,pre.offsetTop+pre.offsetHeight-screen.clientHeight);
   var diff=target-screen.scrollTop;
   if(diff>0.5){
-    screen.scrollTop+=diff*Math.min(1,dt/110);
-    if(target-screen.scrollTop<=0.5)screen.scrollTop=target;
+    if(idle){
+      screen.scrollTop=target;
+    }else{
+      screen.scrollTop+=diff*Math.min(1,dt/110);
+      if(target-screen.scrollTop<=0.5)screen.scrollTop=target;
+    }
   }
   if(typer.pending>0||target-screen.scrollTop>0.5){
     typer.raf=requestAnimationFrame(typerLoop);
@@ -3220,58 +3202,10 @@ function typerReveal(budget){
   var pre=$("typerCode");
   while(pre.children.length>260)pre.removeChild(pre.firstChild);
   typerStats();
-  if(typer.total>=typer.goal&&!typer.granted){
-    typer.granted=true;
-    typer.pending=0;typer.credit=0;
-    typerGrantedSequence();
-  }
-}
-function typerGrantedSequence(){
-  var box=$("typerGranted");
-  var sid=hexId(16);
-  var steps=[
-    ["トークン検証","exp / aud / signature: OK"],
-    ["鍵交換","ECDHE x25519 / TLS_AES_256_GCM_SHA384"],
-    ["権限確認","clearance LEVEL-2 / scope vault:read"],
-    ["セッション発行","id "+sid]
-  ];
-  $("typerGrantedBody").innerHTML=
-    '<div class="g-title" id="typerGrantedTitle" style="font-size:clamp(20px,6vw,30px);color:var(--mut)">AUTHENTICATING</div>'
-    +'<div class="granted-steps">'+steps.map(function(s){
-      return '<div><span class="g-ic"></span><span>'+esc(s[0])+'<br><span style="color:var(--mut);font-size:11px">'+esc(s[1])+"</span></span></div>";
-    }).join("")+"</div>"
-    +'<p class="mono" style="color:var(--mut);line-height:1.6;margin:14px 0 0;font-size:12px">'+stampMs()+" / relay-07 / "+fakeIp2()+"</p>"
-    +'<button class="btn" id="typerContinue" style="min-height:52px;padding:0 26px;margin-top:16px;display:none">続ける</button>';
-  box.classList.add("show");
-  var rows=$$("#typerGrantedBody .granted-steps > div");
-  rows.forEach(function(row,i){
-    setTimeout(function(){
-      row.classList.add("done");
-      row.querySelector(".g-ic").textContent="OK";
-      sfxProc(i);
-      if(i===rows.length-1){
-        setTimeout(function(){
-          var title=$("typerGrantedTitle");
-          title.textContent="ACCESS GRANTED";
-          title.style.color="var(--acc)";
-          title.style.fontSize="";
-          $("typerContinue").style.display="inline-block";
-          sfxSuccess();
-          if(navigator.vibrate)navigator.vibrate(60);
-        },420);
-      }
-    },380*(i+1));
-  });
-  $("typerContinue").addEventListener("click",function(e){
-    e.stopPropagation();
-    box.classList.remove("show");
-    typer.goal+=2000;typer.granted=false;typerStats();
-  });
 }
 $("typerScreen").addEventListener("pointerdown",function(e){
   if(drawerOpen||!typer.started)return;
   if(e.target.closest&&e.target.closest("button"))return;
-  if($("typerGranted").classList.contains("show"))return;
   typerAdvance();
 });
 $$("#typerKindChips .chip").forEach(function(b){
@@ -3302,17 +3236,6 @@ $$("[data-typer-speed]").forEach(function(b){
   });
 });
 $("typerResetBtn").addEventListener("click",function(){typerReset();toast("最初からにした")});
-$("typerAutoBtn").addEventListener("click",function(){
-  if(typer.auto){
-    clearInterval(typer.auto);typer.auto=null;
-    this.textContent="自動で出す: OFF";
-  }else{
-    if(!typer.started)typerStart();
-    typer.auto=setInterval(typerAdvance,200);
-    this.textContent="自動で出す: ON";
-  }
-  beep(700,.06);
-});
 $("typerSoundBtn").addEventListener("click",function(){
   typer.sound=!typer.sound;
   if(typer.sound&&!soundOn)setSound(true);
@@ -3702,7 +3625,6 @@ function fxShow(title,sub,cls,ms){
 }
 function fxAssignLabel(){
   var hit=null;FX_LIST.forEach(function(f){if(f.id===fxAssigned)hit=f});
-  $("optionBtn").textContent="OPTION";
   $("fxPickBtn").textContent="演出: "+(hit?hit.label:fxAssigned);
   $$("#fxTable button").forEach(function(b){
     b.classList.toggle("assigned",b.dataset.fx===fxAssigned);
@@ -3722,7 +3644,7 @@ function bindFxButton(b,getId){
       var d=$("drawerFxAssign");if(d)d.value=fxAssigned;
       fxAssignLabel();
       var hit=null;FX_LIST.forEach(function(f){if(f.id===fxAssigned)hit=f});
-      toast("OPTION単体に割り当てた: "+(hit?hit.label:fxAssigned));
+      toast("Optionキー単体に割り当てた: "+(hit?hit.label:fxAssigned));
       if(navigator.vibrate)navigator.vibrate(40);
     },550);
   });
@@ -3751,29 +3673,12 @@ $("fxAssign").addEventListener("change",function(){
   fxAssigned=this.value;
   var d=$("drawerFxAssign");if(d)d.value=fxAssigned;
   fxAssignLabel();
-  toast("OPTION単体: "+this.options[this.selectedIndex].text);
+  toast("Optionキー単体: "+this.options[this.selectedIndex].text);
 });
 $("fxPickBtn").addEventListener("click",function(){
   var p=$("fxPanel");
   p.style.display=p.style.display==="none"?"block":"none";
   beep(640,.05);
-});
-var optionPressTimer=null,optionLong=false;
-$("optionBtn").addEventListener("pointerdown",function(){
-  optionLong=false;
-  optionPressTimer=setTimeout(function(){
-    optionLong=true;
-    $("fxPanel").style.display="block";
-    $("fxPanel").scrollIntoView({behavior:"smooth",block:"nearest"});
-    if(navigator.vibrate)navigator.vibrate(40);
-  },550);
-});
-["pointerup","pointerleave","pointercancel"].forEach(function(ev){
-  $("optionBtn").addEventListener(ev,function(){clearTimeout(optionPressTimer)});
-});
-$("optionBtn").addEventListener("click",function(){
-  if(optionLong){optionLong=false;return}
-  runFx(fxAssigned);
 });
 $("fxClose").addEventListener("click",function(e){e.stopPropagation();fxClose()});
 $("fxCloseBtn").addEventListener("click",function(e){e.stopPropagation();fxClose()});
@@ -3812,10 +3717,9 @@ function pickAutoFx(){
 function fireAutoFx(){
   autoFx.timer=null;
   if(!autoFx.on)return;
-  /* do not stomp a manual effect, the granted sequence, or the open menu:
+  /* do not stomp a manual effect or the open menu:
      wait a little and try again instead of stacking panels */
   if($("fxOverlay").classList.contains("show")
-     ||$("typerGranted").classList.contains("show")
      ||drawerOpen){
     autoFx.timer=setTimeout(fireAutoFx,6000);
     return;
@@ -4640,7 +4544,7 @@ function updateDrawer(){
   var code=(typer.plain||"").trim();
   $("drawerCode").textContent=code||"まだコードがない。「打って遊ぶ」で連打するとここに出る。";
   $("drawerCode").scrollTop=$("drawerCode").scrollHeight;
-  $("drawerStats").textContent="行数 "+typer.line+" / 速さ "+$("typerSpeed").textContent+" 文字/分 / 進み具合 "+$("typerPct").textContent;
+  $("drawerStats").textContent="行数 "+typer.line+" / 速さ "+$("typerSpeed").textContent+" 文字/分";
   $("drawerDevice").textContent="今の判定: "+{phone:"スマホ",tablet:"タブレット",pc:"PC"}[curDevice]
     +(deviceOverride==="auto"?"（自動）":"（手動）");
   $("drawerDeviceMode").value=deviceOverride;
@@ -4683,7 +4587,7 @@ $("drawerFxAssign").innerHTML=FX_LIST.map(function(f){
 }).join("");
 $("drawerFxAssign").addEventListener("change",function(){
   fxAssigned=this.value;$("fxAssign").value=fxAssigned;fxAssignLabel();
-  toast("OPTION単体: "+this.options[this.selectedIndex].text);
+  toast("Optionキー単体: "+this.options[this.selectedIndex].text);
 });
 $("drawerFxTable").innerHTML=FX_LIST.map(function(f,i){
   return '<button data-dfx="'+f.id+'"><span class="fx-key">OPTION + '+(i+1)+"</span>"+esc(f.label)+"</button>";
