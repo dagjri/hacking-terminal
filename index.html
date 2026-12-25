@@ -696,6 +696,68 @@ body.typer-full .typer-full-ui{display:block}
 .viz-device .dev-bar i{display:block;height:100%;background:var(--acc);transition:width .5s}
 @media (prefers-reduced-motion:reduce){.viz-tile .rec i,.viz-rack .lights i,.viz-scan .scan-line{animation:none}}
 
+/* ===== fx panel: large display, never blocks typing ===== */
+#fxOverlay{align-items:center;justify-items:center;padding:10px 8px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:rgba(1,4,6,.20);backdrop-filter:none;pointer-events:none!important}
+#fxOverlay.show{pointer-events:none!important}
+.fx-panel{pointer-events:none;display:flex;flex-direction:column;width:min(880px,calc(97vw / var(--ui-zoom,1)));min-height:min(64dvh,calc(100dvh / var(--ui-zoom,1) - 28px));max-height:min(92dvh,calc(100dvh / var(--ui-zoom,1) - 20px));overflow:hidden;background:rgba(5,13,16,.86);border:1px solid var(--acc-line);box-shadow:0 24px 70px rgba(0,0,0,.65),0 0 40px var(--acc-dim)}
+#fxOverlay.denied .fx-panel,#fxOverlay.alertfx .fx-panel{background:rgba(22,6,10,.87)}
+.fx-head{flex:none;padding:12px 16px;font-size:12px}
+.fx-head .fx-id{font-size:11px}
+.fx-close{width:44px;height:44px;font-size:16px}
+.fx-panel .fx-close,.fx-panel .fx-foot .btn{pointer-events:auto}
+.fx-body{flex:1;min-height:0;overflow-y:auto;padding:18px 20px}
+.fx-kicker{font-size:12px}
+#fxTitle{font-size:clamp(30px,9vw,52px);line-height:1.18;margin-top:6px;word-break:break-all}
+.fx-steps{margin-top:16px}
+.fx-steps li{padding:10px 6px;font-size:16px;gap:13px;background:rgba(0,0,0,.32)}
+.fx-head,.fx-kicker,#fxTitle,.fx-steps li,.fx-foot,.fx-progress-meta{text-shadow:0 1px 4px rgba(0,0,0,.95),0 0 12px rgba(0,0,0,.7)}
+.fx-steps li{opacity:.55}.fx-steps li.active,.fx-steps li.done,.fx-steps li.fail{opacity:1}
+.fx-steps li .st-ic{width:26px;height:26px;font-size:12px}
+.fx-steps li small{font-size:12px;margin-top:3px}
+.fx-progress{margin-top:18px}
+.fx-progress .bar{height:12px}
+.fx-progress-meta{font-size:12px;margin-top:8px}
+.fx-detail{margin-top:16px;padding:14px 16px;background:rgba(0,0,0,.38)}
+.fx-detail .kv{grid-template-columns:150px 1fr;font-size:14px;gap:7px 14px}
+.fx-stream{margin-top:16px;padding:13px 14px;font-size:13px;line-height:1.7;height:230px;background:rgba(0,0,0,.5)}
+.fx-fragments{margin-top:16px}
+.fx-frag{min-width:130px;padding:12px 10px;font-size:13px}
+.fx-route{margin-top:16px}
+.fx-hop .hop-meta{font-size:13px;padding-bottom:12px}
+.fx-hop .hop-line{height:30px}
+.fx-foot{flex:none;padding:12px 16px;font-size:12px}
+.fx-foot span{flex:1;min-width:0}
+.fx-foot .btn{min-height:46px;flex:none;white-space:nowrap}
+.fx-viz{margin-top:16px;padding:14px 16px;background:rgba(0,0,0,.42)}
+.fx-viz-head{font-size:11px;margin-bottom:12px}
+.fx-viz .viz-txt{font-size:11px}
+.viz-tile{min-height:84px;padding:9px 11px;font-size:11px}
+.viz-bars{height:96px}
+.viz-row{padding:11px 12px;font-size:13px}
+.viz-row .viz-tag{font-size:11px}
+.viz-thermal i{height:24px}
+.viz-rack{padding:10px;font-size:11px}
+.viz-hud{min-height:150px}
+.viz-scan{width:132px;height:132px}
+.viz-card{padding:16px}
+.viz-card .card-photo{width:72px;height:88px;font-size:24px}
+.viz-card .card-lines{font-size:13px;line-height:1.85}
+.viz-count{font-size:clamp(52px,15vw,84px)}
+.viz-block{padding:12px 8px;font-size:11px}
+.viz-device{padding:14px;font-size:12px}
+@media(min-width:700px){
+  #fxOverlay{padding:24px}
+  .fx-panel{min-height:min(68dvh,calc(100dvh / var(--ui-zoom,1) - 48px));max-height:min(90dvh,calc(100dvh / var(--ui-zoom,1) - 48px))}
+  .fx-body{padding:24px 30px}
+  .viz-grid.cams{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:560px){
+  .fx-head .fx-id{display:none}
+  .fx-detail .kv{grid-template-columns:104px 1fr}
+  .fx-body{padding:14px 16px}
+}
+@media (prefers-reduced-motion:reduce){#fxOverlay.alertfx .fx-panel{animation:none}}
+
 </style>
 </head>
 <body>
@@ -792,7 +854,7 @@ body.typer-full .typer-full-ui{display:block}
           2. 画面を連打 / キーを打つ<br>
           3. 打っている間だけコードが流れる
         </div>
-        <p class="mono" style="color:var(--mut);line-height:1.6;margin:0 0 18px;font-size:13px">演出は Option / Alt キー、または自動演出。<br>Option + 1〜9 / 0 / 英字でも出せる。メニューからタップでも出せる。</p>
+        <p class="mono" style="color:var(--mut);line-height:1.6;margin:0 0 18px;font-size:13px">演出は Option + 1〜9 / 0 / 英字、または自動演出。<br>Optionキーだけでは出ない。メニューからタップでも出せる。</p>
         <div class="typer-start-actions">
           <button class="btn" id="typerFullStartBtn">画面いっぱいで始める</button>
           <button class="btn ghost" id="typerStartBtn">通常画面でスタート</button>
@@ -811,12 +873,11 @@ body.typer-full .typer-full-ui{display:block}
   <div class="option-row">
     <button class="btn ghost" id="fxPickBtn">演出を選ぶ</button>
   </div>
-  <p class="mono mut" style="font-size:12px;line-height:1.6;margin:10px 0 0">キーボードなら <b class="acc">Option</b>（Windowsは <b class="acc">Alt</b>）キーで演出。Option + 1〜9 / 0 / 英字で直接出せる。メニューの演出一覧からタップでも出せる。</p>
+  <p class="mono mut" style="font-size:12px;line-height:1.6;margin:10px 0 0">キーボードなら <b class="acc">Option</b>（Windowsは <b class="acc">Alt</b>）+ 1〜9 / 0 / 英字で演出。Optionキーだけでは出ない。メニューの演出一覧からタップでも出せる。</p>
   <div class="panel" id="fxPanel" style="display:none;margin-top:12px">
-    <div class="panel-head">演出<span class="ph-right">タップで即出す / 長押しで割り当て</span></div>
+    <div class="panel-head">演出<span class="ph-right">タップで即出す</span></div>
     <div class="panel-body">
-      <label class="flabel" for="fxAssign">Optionキー単体で出す演出（このタブの間だけ覚える）</label>
-      <select class="big-select" id="fxAssign"></select>
+      <p class="mono mut" style="font-size:12px;line-height:1.6;margin:0">キーボードは Option + 1〜9 / 0 / 英字。Optionキーだけでは演出は出ない。</p>
       <div class="fx-table" id="fxTable"></div>
     </div>
   </div>
@@ -1349,7 +1410,7 @@ body.typer-full .typer-full-ui{display:block}
       <button class="btn ghost" id="drawerCopyCode">コードをコピー</button>
       <button class="btn ghost" id="drawerClearCode">コードを消す</button>
     </div>
-    <div class="section-label">演出（タップで出す / 長押しで割り当て）</div>
+    <div class="section-label">演出（タップで出す）</div>
     <div class="typer-controls" style="margin-bottom:4px">
       <div class="control-row">
         <span class="control-label">文字の速さ</span>
@@ -1373,8 +1434,7 @@ body.typer-full .typer-full-ui{display:block}
       </div>
       <p class="zoom-note" style="margin-top:0">自動演出をONにすると、打っていなくても時々演出が出る。出た演出は数秒で自動的に消える。</p>
     </div>
-    <label class="flabel" for="drawerFxAssign">Optionキー単体で出す演出</label>
-    <select class="big-select" id="drawerFxAssign"></select>
+    <p class="zoom-note">キーボードは Option + 1〜9 / 0 / 英字。Optionキーだけでは演出は出ない。</p>
     <div class="fx-table" id="drawerFxTable"></div>
     <div class="section-label">端末</div>
     <p class="mono" id="drawerDevice" style="font-size:13px;margin:0 0 8px"></p>
@@ -3347,7 +3407,7 @@ var FX_LIST=[
   {id:"fakeid",label:"仮ID生成",key:"F"},
   {id:"serverroom",label:"サーバールーム映像風",key:"G"}
 ];
-var fxAssigned="granted",fxTimers=[],fxRunId=0,fxDeniedCount=0,fxUnlockCount=0;
+var fxTimers=[],fxRunId=0,fxDeniedCount=0,fxUnlockCount=0;
 function fxClearTimers(){fxTimers.forEach(clearTimeout);fxTimers=[]}
 function fxAfter(ms,fn,runId){
   var t=setTimeout(function(){if(runId===fxRunId)fn()},ms);
@@ -4088,59 +4148,20 @@ function fxShow(title,sub,cls,ms){
   fxFinish(runId,title,null,"ok");
   if(ms&&ms<3400)fxAfter(ms,function(){fxClose()},runId);
 }
-function fxAssignLabel(){
-  var hit=null;FX_LIST.forEach(function(f){if(f.id===fxAssigned)hit=f});
-  $("fxPickBtn").textContent="演出: "+(hit?hit.label:fxAssigned);
-  $$("#fxTable button").forEach(function(b){
-    b.classList.toggle("assigned",b.dataset.fx===fxAssigned);
-  });
-  $$("#drawerFxTable button").forEach(function(b){
-    b.classList.toggle("assigned",b.dataset.dfx===fxAssigned);
-  });
-}
 function bindFxButton(b,getId,onTap){
-  var pressTimer=null,longPressed=false;
-  b.addEventListener("pointerdown",function(){
-    longPressed=false;
-    pressTimer=setTimeout(function(){
-      longPressed=true;
-      fxAssigned=getId();
-      $("fxAssign").value=fxAssigned;
-      var d=$("drawerFxAssign");if(d)d.value=fxAssigned;
-      fxAssignLabel();
-      var hit=null;FX_LIST.forEach(function(f){if(f.id===fxAssigned)hit=f});
-      toast("Optionキー単体に割り当てた: "+(hit?hit.label:fxAssigned));
-      if(navigator.vibrate)navigator.vibrate(40);
-    },550);
-  });
-  ["pointerup","pointerleave","pointercancel"].forEach(function(ev){
-    b.addEventListener(ev,function(){clearTimeout(pressTimer)});
-  });
   b.addEventListener("click",function(){
-    if(longPressed){longPressed=false;return}
     if(onTap)onTap();
     runFx(getId());
   });
 }
 function buildFxUI(){
-  $("fxAssign").innerHTML=FX_LIST.map(function(f){
-    return '<option value="'+f.id+'">'+esc(f.label)+"</option>";
-  }).join("");
-  $("fxAssign").value=fxAssigned;
   $("fxTable").innerHTML=FX_LIST.map(function(f,i){
     return '<button data-fx="'+f.id+'"><span class="fx-key">OPTION + '+f.key+"</span>"+esc(f.label)+"</button>";
   }).join("");
   $$("#fxTable button").forEach(function(b){
     bindFxButton(b,function(){return b.dataset.fx});
   });
-  fxAssignLabel();
 }
-$("fxAssign").addEventListener("change",function(){
-  fxAssigned=this.value;
-  var d=$("drawerFxAssign");if(d)d.value=fxAssigned;
-  fxAssignLabel();
-  toast("Optionキー単体: "+this.options[this.selectedIndex].text);
-});
 $("fxPickBtn").addEventListener("click",function(){
   var p=$("fxPanel");
   p.style.display=p.style.display==="none"?"block":"none";
@@ -4223,6 +4244,10 @@ document.addEventListener("keydown",function(e){
   var tag=(e.target&&e.target.tagName)||"";
   var typing=tag==="INPUT"||tag==="TEXTAREA"||tag==="SELECT"||e.target.isContentEditable;
   if(e.altKey&&!e.ctrlKey&&!e.metaKey){
+    /* Option/Alt alone never fires an effect, and holding the
+       combination down must not retrigger it: only a fresh
+       Option + digit/letter press runs the matching effect. */
+    if(e.repeat)return;
     var keyName="";
     if(/^Digit[0-9]$/.test(e.code||""))keyName=e.code.slice(5);
     else if(/^Key[A-Z]$/.test(e.code||""))keyName=e.code.slice(3);
@@ -4235,11 +4260,6 @@ document.addEventListener("keydown",function(e){
         runFx(hitFx.id);
         return;
       }
-    }
-    if(e.key==="Alt"||e.code==="AltLeft"||e.code==="AltRight"){
-      e.preventDefault();
-      runFx(fxAssigned);
-      return;
     }
   }
   if($("fxOverlay").classList.contains("show")&&e.key==="Escape"){
@@ -5020,7 +5040,6 @@ function updateDrawer(){
   $("drawerDevice").textContent="今の判定: "+{phone:"スマホ",tablet:"タブレット",pc:"PC"}[curDevice]
     +(deviceOverride==="auto"?"（自動）":"（手動）");
   $("drawerDeviceMode").value=deviceOverride;
-  $("drawerFxAssign").value=fxAssigned;
   $("drawerSoundBtn").textContent="効果音: "+(soundOn?"ON":"OFF");
   $("drawerMatrixBtn").textContent="コード雨: "+(matrixOn?"ON":"OFF");
   $$("#drawer [data-dtheme]").forEach(function(b){
@@ -5053,13 +5072,6 @@ $("drawerCopyCode").addEventListener("click",function(){
 });
 $("drawerClearCode").addEventListener("click",function(){
   typerReset();updateDrawer();toast("コードを消した");
-});
-$("drawerFxAssign").innerHTML=FX_LIST.map(function(f){
-  return '<option value="'+f.id+'">'+esc(f.label)+"</option>";
-}).join("");
-$("drawerFxAssign").addEventListener("change",function(){
-  fxAssigned=this.value;$("fxAssign").value=fxAssigned;fxAssignLabel();
-  toast("Optionキー単体: "+this.options[this.selectedIndex].text);
 });
 $("drawerFxTable").innerHTML=FX_LIST.map(function(f,i){
   return '<button data-dfx="'+f.id+'"><span class="fx-key">OPTION + '+f.key+"</span>"+esc(f.label)+"</button>";
